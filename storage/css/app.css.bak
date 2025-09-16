@@ -1,0 +1,14 @@
+
+
+/* Scan ALL blade + js files */
+@source "../../resources/views/**/*.blade.php";
+@source "../../resources/js/**/*.js";
+
+/* Laravel system views */
+@source "../../storage/framework/views/*.php";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+
+/* Custom theme (fonts, variables) */
+@theme {
+  --font-sans: 'Poppins', 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}

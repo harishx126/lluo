@@ -1,0 +1,52 @@
+<div 
+    x-data="{ showUploadCard: false, isDragging: false }"
+    x-show="showUploadCard"
+    x-cloak
+    class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
+>
+    <div 
+        class="bg-white p-6 rounded-xl shadow-lg w-96 text-center"
+        @dragover.prevent="isDragging = true"
+        @dragleave.prevent="isDragging = false"
+        @drop.prevent="
+            isDragging = false;
+            $refs.fileInput.files = $event.dataTransfer.files;
+            $refs.fileInput.dispatchEvent(new Event('change'));
+        "
+        :class="isDragging ? 'border-4 border-blue-500' : 'border-2 border-gray-300'"
+    >
+        <h2 class="text-xl font-bold mb-4">Upload File</h2>
+
+        <input type="file" name="file" x-ref="fileInput" class="hidden">
+
+        <button 
+            type="button" 
+            @click="$refs.fileInput.click()" 
+            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+        >
+            Choose File
+        </button>
+        <p class="mt-2 text-gray-500">Or drag and drop here</p>
+
+        <div class="mt-4">
+            <button 
+                type="button" 
+                @click="showUploadCard = false"
+                class="bg-gray-300 px-4 py-2 rounded"
+            >
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Global open function so you can call it from any button
+    window.openUploadCard = function () {
+        document.querySelectorAll('[x-data]').forEach(el => {
+            if (el.__x && el.__x.$data.hasOwnProperty('showUploadCard')) {
+                el.__x.$data.showUploadCard = true;
+            }
+        });
+    }
+</script>

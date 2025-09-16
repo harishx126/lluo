@@ -1,0 +1,283 @@
+
+        :root {
+            --background-color: #f0f2f5;
+            --card-background: #ffffff;
+            --primary-text: #1c1e21;
+            --secondary-text: #606770;
+            --border-color: #e4e6eb;
+            --dashed-border-color: #d0d5dd;
+            --blue-accent: #4b89e8;
+            --green-accent: #34c759;
+            --excel-green: #1d6f42;
+            --word-blue: #2b579a;
+            --ppt-red: #d24726;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }        
+.upload-attachment{
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+  
+
+    /* Flexbox for centering the card */
+    height:10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+            color: var(--primary-text);
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    opacity: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; 
+    /* Transition for the overlay's fade-in/fade-out */
+
+    
+
+}
+        .uploader-card {
+        
+            background-color: var(--card-background);
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* --- Card Header --- */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .header-icons svg, .close-upload svg {
+            width: 20px;
+            height: 20px;
+            color: var(--secondary-text);
+            cursor: pointer;
+        }
+
+        /* --- Main Content Area --- */
+        .card-content {
+
+
+            text-align: center;
+        }
+
+        .card-content h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .card-content p {
+            font-size: 16px;
+            color: var(--secondary-text);
+            margin-top: 4px;
+        }
+
+        /* --- Drag and Drop Area --- */
+        .drag-area {
+
+            margin-top: 24px;
+            border: 2px dashed var(--dashed-border-color);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .drag-area:hover {
+            background-color: #f7f8fa;
+            transition: background-color 0.2s ease;
+        }
+
+        .drag-area-icon {
+            width: 64px;
+            height: 64px;
+            background-color: #e7f0fe;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .drag-area-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--blue-accent);
+        }
+
+        .drag-area-icon::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--card-background);
+            border-radius: 50%;
+            border: 3px solid #e7f0fe;
+            bottom: 5px;
+            right: 0px;
+        }
+
+        .drag-area-text {
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .drag-area-text span {
+            color: var(--blue-accent);
+            font-weight: 600;
+        }
+
+        .file-size-limit {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--secondary-text);
+        }
+
+        /* --- File List --- */
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+max-height: 200px;
+overflow-y: auto;
+        }
+
+        .file-item {
+        height:70px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .file-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .file-icon.excel { background-color: var(--excel-green); }
+        .file-icon.word { background-color: var(--word-blue); }
+        .file-icon.powerpoint { background-color: var(--ppt-red); }
+
+        .file-details {
+            flex-grow: 1;
+            min-width: 0; /* Prevents text overflow issues */
+        }
+
+        .file-name {
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-info {
+            font-size: 12px;
+            color: var(--secondary-text);
+        }
+        
+        .file-info .status-done {
+            color: var(--green-accent);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #e9ecef;
+            border-radius: 2px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--green-accent);
+            border-radius: 2px;
+        }
+        
+        .file-item[data-status="uploading"] .progress {
+            background-color: var(--blue-accent);
+        }
+
+        .file-status {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: auto;
+            padding-left: 16px;
+        }
+
+        .status-percent {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--secondary-text);
+        }
+
+        .status-icon svg {
+            width: 19px;
+            height: 19px;
+           
+        }
+        
+        .status-icon .spinner {
+            animation: spin 1.5s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .remove-file {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--secondary-text);
+            padding: 4px;
+        }
+        
+        .remove-file svg {
+            width: 16px;
+            height: 16px;
+        }

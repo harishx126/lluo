@@ -1,0 +1,665 @@
+/* Styles for reply.html - to be used with style.css */
+
+/* Original Post Styling */
+
+
+:root {
+    --bg-color: #f0f2f5;
+    --container-bg: #000000;
+    --input-bg: #ffffff;
+    --primary-text: #e0e0e0;
+    --secondary-text: #8e8e8e;
+    --placeholder-text: #656565;
+    --border-radius-main: 16px;
+    --border-radius-inner: 12px;
+    --border-color: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --bg-light: #f8f9fa;
+}
+@font-face {
+    font-family: "ProductSans-Regular";
+    src: url("/fonts/ProductSans-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.fixed-container {
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    background-color: #fff;
+    height: 90vh;
+    max-height: 1200px;
+    max-width: 200rem;
+width:100%;
+    margin-left: auto; 
+    margin-bottom:auto;  /* ✅ pushes it all the way to the right */
+    margin-right: 0;
+}
+
+
+
+.post-card {
+    flex: 1;
+
+    /* Take up remaining space */
+    overflow-y: auto;
+    flex-direction: column;
+    margin-bottom: 0rem;
+border: 1px solid #fff;
+border-bottom-right-radius: 15px;
+border-bottom-left-radius: 15px;
+}
+
+/* Main AI Container
+
+.ai-container {
+    background-color: #fff;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    padding: 16px;
+
+    width: 100%;
+margin-top: -20px;
+    max-width: 100%;
+
+}
+ */
+.ai-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-top: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 15px 15px 0 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* Header */
+.ai-header {
+    color: var(--primary-text);
+    font-weight: 600;
+    font-size: 16px;
+    padding-bottom: 12px;
+
+}
+
+.tags {
+    display: flex;
+
+    margin-bottom: 10px;
+    margin-top: -2px;
+}
+
+.tag-user {
+
+    background-color: var(--text-secondary);
+
+margin-left:10px;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    padding: 3px 8px;
+    /* Top-left and top-right: 15px, bottom-right and bottom-left: 5px */
+    border-radius: 5px 0px 0px 5px;
+
+}
+
+.tag-user-close {
+
+    background-color: var(--text-secondary);
+
+
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    padding: 3px 8px;
+    /* Top-left and top-right: 15px, bottom-right and bottom-left: 5px */
+    border-radius: 0px 5px 5px 0px;
+
+}
+/* Animation keyframes */
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Add this class when showing */
+.animate-show {
+  animation: slideFadeIn 0.3s ease forwards;
+}
+
+/* Add this class when hiding */
+.animate-hide {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+
+.tag-container{
+display: flex;
+}
+
+.tags p {
+    font-size: 0.90rem;
+    color: #444;
+    margin-top: 4px;
+    line-height: 1.5;
+    margin-right: 8px;
+}
+
+   header{
+display: none;
+}
+
+
+
+/* Header */
+
+
+/* Main Content Wrapper (White Box) */
+.chat-wrapper {
+    overflow: hidden;
+    display: flex;
+    position: relative;
+    background-color: #EBEFF5;
+    border-radius: var(--border-radius-inner);
+    padding: 10px 15px;
+    max-height: 60px;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.chat-wrapper.expanded {
+    max-height: 300px;
+    /* Adjust as needed */
+
+    padding-bottom: 50px;
+}
+
+.chat-wrapper.collapsed {
+    height: 50px;
+    padding-right: 80px;
+
+
+}
+
+/* Textarea Input */
+.chat-textarea {
+    transition: background-color 1.2s ease;
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    /* Prevent manual resize */
+    background-color: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: #111;
+    max-height: 100px;
+    /* Limit the height */
+    overflow-y: auto;
+    /* Make it scrollable when needed */
+}
+
+
+
+
+.chat-textarea::placeholder {
+    color: var(--placeholder-text);
+padding: 0px;
+    font-size: 18px;
+}
+
+
+/* Send Button */
+.send-btn {
+    position: absolute;
+    background-color: #fff;
+    bottom: 8.5px;
+    right: 8.5px;
+
+    border: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.send-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Footer */
+.ai-footer {
+    display: flex;
+    justify-content: space-between;
+list-style: none;
+    align-items: center;
+    padding-bottom:10px;
+padding-left:15px;
+    color: var(--secondary-text);
+    font-size: 13px;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.input-action {
+    width: flex;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding-bottom: 0rem;
+    position: relative;
+}
+
+.input-action:hover {
+    color: var(--primary-text);
+}
+
+
+
+.comment-actions {
+     width: flex;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding-bottom: 0rem;
+    position: relative;
+}
+
+
+.post-actions span i {
+    margin-right: 5px;
+}
+.vote-card{
+     width: flex;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding-bottom: 0rem;
+    position: relative;
+}
+
+.reply {
+    margin-left: 15px;
+    padding-left: 15px;
+
+}
+
+.original-post {
+    border: 1px solid #e0e0e0;
+    background-color: #fff;
+}
+.thread-tittle{
+margin-top:15px;
+margin-bottom:15px;
+}
+
+.original-post-body {
+    padding: 3px 5px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Replies Section */
+.replies-section {
+    margin-top: 30px;
+    background-color: #EBEFF5;
+    border-radius: 15px;
+    padding: 10px;
+    margin-bottom:80px;
+}
+
+.replies-section h2 {
+
+    margin:auto;
+    font-weight: 500;
+    margin-bottom:10px;
+    color: var(--text-primary);
+   margin-top:-2px;
+}
+
+.reply-section-header{
+display:flex;
+  justify-content: space-between; /* pushes left & right to corners */
+  align-items: center;            /* vertical alignment */
+  position: relative;   
+  padding:0px;
+  padding-left:5px;
+  padding-right:5px;
+  margin-bottom:6px;
+  margin-top:2px;
+}
+.each-reply-card{
+background-color:#fff;
+border: 1px solid var(--border-color);
+border-radius:25px;
+padding:8px;
+padding-bottom:-10px;
+margin-bottom:7px;
+}
+
+.tag-reply-container{
+    background-color: var(--border-color);
+
+margin-left:0px;
+    border: none;
+    color: var(--primary-text);
+    font-size: 12px;
+    font-weight: 300;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+
+    padding: 3px;
+    /* Top-left and top-right: 15px, bottom-right and bottom-left: 5px */
+    border-radius: 5px;
+}
+.comments-right-actions{
+align-items: center;
+
+border-radius:50px;
+padding:5px;
+margin-top:-5px;
+}
+.comments-options{
+align-items: center;
+
+padding:5px;
+border-radius:50px;
+margin-top:-5px;
+}
+.header-text-comments{
+display:flex;
+gap:5px;
+margin-top:5px;
+
+}
+.header-text-comments p{
+margin-bottom:-20px;
+opacity:0.8;
+}
+.all-replies-section{
+background-color:#fff;
+padding:10px;
+border-radius:15px;
+}
+.reply-to-container {
+display:flex;
+height:20px;
+width:100%;
+
+}
+.menu-container {
+ margin-left: auto; 
+  padding-top:5px;
+  padding-right:10px;
+}
+.tag-user-reply{
+font-weight:490;
+}
+.tag-icon{
+height:15px;
+width:15px;
+margin-right:3px;
+}
+/* Individual Reply Card */
+.reply-card {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+.reply-author img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.reply img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.reply-content {
+    flex-grow: 1;
+    width:auto;
+}
+
+.reply-header {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 5px;
+}
+
+.reply-header strong {
+    font-weight: 600;
+}
+.no-response-container{
+align-elements: center;
+width:100%;
+height:200px;
+}
+
+.op-badge {
+
+    background-color: #e7f3ff;
+    color: #007bff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px;
+    border-radius: 12px;
+}
+
+.meta-info {
+    font-size: 12px;
+}
+
+.reply-content p {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.5;
+}
+
+.reply-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 15px;
+}
+
+.reply-actions a {
+    color: #555;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.reply-actions a:hover {
+    color: #007bff;
+}
+
+/* Reply Form */
+.reply-form-container {
+    margin-top: 25px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.reply-form-container h4 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.reply-input-wrapper {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.reply-input-wrapper .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.reply-input-wrapper textarea {
+    flex-grow: 1;
+    min-height: 80px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+.reply-input-wrapper textarea:focus {
+    outline: 2px solid #a3d7ff;
+    border-color: #007bff;
+}
+
+.reply-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+/* Sidebar Widgets on Reply Page */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0px;
+}
+
+.thread-contributors .contributor-info small {
+    color: #555;
+}
+
+@media (max-width: 768px) {
+
+    /* Change the main layout from a 2-column grid to a single column */
+    .replies-section {
+        margin-left: -15px;
+        margin-right: -15px;
+        padding: 10px;
+    }
+
+    .ai-container {
+        background-color: #fff;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    
+
+
+        width: 100vw;
+        max-width: 700px;
+
+
+    }
+
+.fixed-container {
+    display: flex;
+    flex-direction: column;
+border-radius: 15px;
+background-color: #fff;
+    height: 80vh;
+max-height: 1200px;
+width:100vw;
+
+}
+.chat-textarea::placeholder {
+    color: var(--placeholder-text);
+padding: 3px;
+    font-size: 14px;
+}
+
+.container {
+    
+
+margin-bottom: -40px;
+
+}
+}
+
+.uploads-area-xyz {
+    display: flex;
+    flex-wrap: nowrap;   /* Keep cards in one row */
+    gap: 10px;
+    
+    overflow: hidden;    /* Prevents overflow */
+    padding-bottom:0px;
+}
+
+/* Upload card */
+
+/* If the container gets really narrow -> hide text completely */
+@media (max-width: 500px) {
+    .card-label-xyz {
+        display: none;
+    }
+}
+
+/* Remove button styling */
