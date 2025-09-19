@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-	  <link href="{{ asset('css/login-light.css') }}" rel="stylesheet" id="themeStylesheet">
-	  	<link href="{{ asset('css/app.css') }}" rel="stylesheet">
+	  <link href="https://www.genxd.xyz/css/login-light.css" rel="stylesheet" id="themeStylesheet">
+	  	<link href="https://www.genxd.xyz/css/app.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     	<script>
     	
@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 .dark-mode .login-form label {
   display: block;
-font-weight: 400;
+font-weight: 100;
   margin-bottom: 6px;
   margin-top: 16px;
   color: #fff;

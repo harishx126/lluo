@@ -12,8 +12,9 @@
       <script src="https://cdn.jsdelivr.net/npm/lucide-static@latest/dist/lucide.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
       
-    <link rel="stylesheet" href="{{ asset('css/ProfileView.css') }}?v={{ time() }}">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://www.genxd.xyz/css/ProfileView.css">
+    <link rel="stylesheet" href="https://www.genxd.xyz/css/app.css">
+
 
     @stack('head')
 </head>

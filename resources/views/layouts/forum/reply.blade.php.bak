@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="{{ asset('css/reply-style.css') }}?v={{ time() }}">
 
 <link rel="stylesheet" href="{{ asset('css/upload-card.css') }}">
-
+<link rel="stylesheet" href="{{ asset('css/reply-attachment-list.css') }}?v={{ time() }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
 
       
