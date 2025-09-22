@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Exception;
+use Illuminate\Support\Facades\Auth;
 
 class FileUploadController extends Controller
 {
@@ -70,6 +71,14 @@ public function store(Request $request)
         $storageFolder = 'cache-media';
         $cachePrefix = 'media';
           } 
+          else if ($fileType === 3) {
+        $request->validate([
+         'file' => 'required|file|max:3720' // (3GB)
+
+        ]);
+        $storageFolder = 'cache-docs';
+        $cachePrefix = 'docs';
+        }
         else {
         $request->validate([
          'file' => 'required|file|max:3145728' // (3GB)
@@ -83,7 +92,7 @@ public function store(Request $request)
         $threadId = $request->input('thread_id');
         $file = $request->file('file');
         // 1 = media, 2 = docs
-      if (!$file || !$userId || !in_array($fileType, [1,2])) {
+      if (!$file || !$userId || !in_array($fileType, [1,2,3])) {
         return response()->json(['error' => 'Invalid request'], 400);
     }              
  
@@ -157,7 +166,7 @@ public function deleteFile($file_type, $threadId=null, $userId, $index = null)
 {
     $userId = auth()->id();
 
-    if (!$userId || !in_array($file_type, [1, 2])) {
+    if (!$userId || !in_array($file_type, [1, 2, 3])) {
         return response()->json(['error' => 'Invalid request'], 400);
     }
 
