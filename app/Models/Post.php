@@ -41,5 +41,8 @@ public function attachments()
 {
     return $this->hasMany(Attachment::class,'post_id');
 }
-
+    public function CodeBase()
+    {
+        return $this->hasMany(CodeBase::class, 'post_id');
+    }
 }
