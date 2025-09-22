@@ -281,7 +281,37 @@
 </div>
   </div>
     <textarea id="post-content" class="form-group-content" name="content" rows="6" placeholder="What's on your mind?" required></textarea>
- 
+   <!-- Card Component Container (hidden initially) -->
+  <div class="cardx-container w-100"  id="cardx">
+    <div class="cardx" >
+      <div class="cardx-header">
+        <!-- Left Icon -->
+        <div class="cardx-icon" id="cardx-svg-delete">
+<i id="themeIcon" data-feather="trash-2" class="cardx-svg-delete"></i>  
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div class ="cardx-codeeditor">
+                <div class="cardx-icon">
+          <svg class="cardx-svg" xmlns="http://www.w3.org/2000/svg" fill="none" 
+               viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <div class="cardx-center">
+          <h3 class="cardx-title">CodeBase</h3>
+          <p class="cardx-subtitle">undefined</p>
+        </div>
+        </div>
+        <!-- Right Icon -->
+        <a class="cardx-icon" href="/forum/codebase">
+<i id="themeIcon" data-feather="chevron-right" class="cardx-svg"></i>  
+        </a>
+      </div>
+    </div>
+  </div>
+  
 
      <div class="thread-attach">
 
@@ -301,6 +331,8 @@
                           <span class="item-indicator">1</span>
                           </a>
                         <a class="option-icon" data-tooltip="Audio"><i id="themeIcon" data-feather="music" class="align-middle"></i>  <span class="item-indicator">1</span>
+                        </a>
+                       <a class="option-icon" href="/forum/codebase" data-tooltip="code"><i id="themeIcon" data-feather="code" class="align-middle"></i>  
                         </a>
                     </div>
                 </div>
@@ -328,7 +360,9 @@
         localStorage.setItem('last_url', window.location.href);
     });
 </script>
-
+</script>
+      <script src="{{ asset('js/codebase.js') }}"></script>
+<script>
 <script>
     // Pass threads data from Laravel to JS
     const threads = @json($threads);

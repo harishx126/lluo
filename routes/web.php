@@ -32,7 +32,9 @@ Route::get('/forum', function () {
 Route::get('/threads/{thread}/replies/{parentId}', [ThreadController::class, 'loadReplies'])
      ->name('threads.loadReplies');
      
-
+Route::get('/forum/codebase', function () {
+    return view('layouts.forum.codebase');
+})->name('forum.codebase');
 Route::get('/forum', [ThreadController::class, 'index'])->name('forum');
 
 Route::get('/profile/{username_tag}', [ProfileController::class, 'show'])->name('profile.show');

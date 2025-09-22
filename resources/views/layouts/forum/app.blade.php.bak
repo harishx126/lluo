@@ -16,9 +16,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
     <!-- Your main CSS -->
-    <link rel="stylesheet" href="{{ asset('css/forum.css') }}">
- <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-   <link rel="stylesheet" href="{{ asset('css/authCard.css') }}">
+    <link rel="stylesheet" href="https://www.genxd.xyz/css/forum.css">
+
+ <link rel="stylesheet" href="https://www.genxd.xyz/css/app.css">
+
+   <link rel="stylesheet" href="https://www.genxd.xyz/css/authCard.css">
   
   <!-- Vide.js -->
   <link href="https://vjs.zencdn.net/8.9.0/video-js.css" rel="stylesheet" />
@@ -1953,12 +1955,12 @@ if (threadContainerprofile) {
 }
 
 </script>
-    <script src="{{ asset('js/forum.js') }}"></script>
-      <script src="{{ asset('js/Delete_listener.js') }}"></script>
-   <script src="{{ asset('js/file_uploader.js') }}?v={{ filemtime(public_path('js/file_uploader.js')) }}"></script>
+    <script src="https://www.genxd.xyz/js/forum.js"></script>
+      <script src="https://www.genxd.xyz/js/Delete_listener.js"></script>
+   <script src="https://www.genxd.xyz/js/file_uploader.js"></script>
 
-      <script src="{{ asset('js/app.js') }}"></script>
-         <script src="{{ asset('js/AuthCard.js') }}"></script>
+      <script src="https://www.genxd.xyz/js/app.js"></script>
+         <script src="https://www.genxd.xyz/js/AuthCard.js"></script>
 
     @stack('scripts')
 </body>

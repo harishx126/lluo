@@ -1907,6 +1907,74 @@ transform: scale(1.5); /* 1.5x bigger */
         .sort-by-option:hover {
             background-color: var(--hover-color);
         }
+                    .cardx-container {
+      
+      display: none; /* hide initially */
+    }
+
+    .cardx {
+    margin-top:5px;
+      background-color: #E9eef6;
+      border: none;
+      border-radius: 1rem;
+      padding: 1rem;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .cardx-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .cardx-icon {
+      flex-shrink: 0;
+    }
+.cardx-codeeditor{
+display:flex;
+
+}
+.cardx-codeeditor .cardx-svg{
+margin-top:1px;
+margin-right:6px;
+}
+    .cardx-svg {
+      height: 1.5rem;
+      width: 1.5rem;
+      color: #4b5563;
+    }
+    .cardx-svg-delete {
+      height: 1.5rem;
+      width: 1.5rem;
+      color: #4b5563;
+    }
+    
+ .cardx-svg-delete:hover {
+
+      color: var(--ppt-red); 
+    }
+    .cardx-title {
+      font-size: 1rem;
+      line-height: 1.5rem;
+      font-weight: 550;
+      color: #1f2937;
+      margin-bottom: 0rem;
+    }
+
+    .cardx-subtitle {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: #6b7280;
+      margin-bottom: 0;
+    }
+
+    .cardx-center {
+      text-align: center;
+      flex-grow: 1;
+      margin: 0 0rem;
+    }
     </style>
 </head>
 <body>
