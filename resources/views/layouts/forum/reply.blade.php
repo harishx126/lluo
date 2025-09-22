@@ -4,16 +4,15 @@
 
 @section('content')
 
-<link rel="stylesheet" href="{{ asset('css/reply-style.css') }}?v={{ time() }}">
+<link rel="stylesheet" href="https://www.genxd.xyz/css/reply-style.css">
 
-<link rel="stylesheet" href="{{ asset('css/upload-card.css') }}">
 <link rel="stylesheet" href="{{ asset('css/codes-card.css') }}">
-<link rel="stylesheet" href="{{ asset('css/reply-attachment-list.css') }}?v={{ time() }}">
+<link rel="stylesheet" href="https://www.genxd.xyz/css/upload-card.css">
+<link rel="stylesheet" href="https://www.genxd.xyz/css/reply-attachment-list.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
     <link id="hljs-dark-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
     <link id="hljs-light-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" disabled>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    
       
  <div class="container">
         <header>
@@ -107,7 +106,7 @@
                         {{$authorPost->content}}
                    
                     </p>
-         @foreach($PostCodes[$authorPost->id] ?? [] as $authorcode)            
+                             @foreach($PostCodes[$authorPost->id] ?? [] as $authorcode)            
     <div class="rce-container-a8b3">
   
         <!-- Code Container Component -->
@@ -1086,11 +1085,11 @@ initThreadSharing();
 </script>
 
 </script>
-  <script src="{{ asset('js/Thread_Attachment.js') }}?v={{ time() }}"></script>
+  <script src="https://www.genxd.xyz/js/Thread_Attachment.js"></script>
 
 <script src="{{ asset('js/codes-card.js') }}"></script>
-<script src="{{ asset('js/forum.js') }}"></script>
-<script src="{{ asset('js/MediaSlider.js') }}"></script>
+<script src="https://www.genxd.xyz/js/forum.js"></script>
+<script src="https://www.genxd.xyz/js/MediaSlider.js"></script>
 
 @endpush
 
