@@ -53,7 +53,7 @@
                     <div class="cat-div">
                         <button id="category-filter" class="category-btn">
                          <i id="themeIcon" data-feather="sliders" class="align-middle"></i>
-                            <h5>Category</h5>
+                            <h5>{{ $category ?? 'Category' }}</h5>
                         </button>
                         
                         
@@ -282,7 +282,37 @@
   </div>
     <textarea id="post-content" class="form-group-content" name="content" rows="6" placeholder="What's on your mind?" required></textarea>
  
+  <!-- Card Component Container (hidden initially) -->
+  <div class="cardx-container w-100" id="cardx">
+    <div class="cardx">
+      <div class="cardx-header">
+        <!-- Left Icon -->
+        <div class="cardx-icon">
+          <svg class="cardx-svg" xmlns="http://www.w3.org/2000/svg" fill="none" 
+               viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
 
+        <!-- Title & Subtitle -->
+        <div class="cardx-center">
+          <h3 class="cardx-title">Fast Code Editor</h3>
+          <p class="cardx-subtitle">Sep 20, 7:36 PM</p>
+        </div>
+
+        <!-- Right Icon -->
+        <div class="cardx-icon">
+          <svg class="cardx-svg" xmlns="http://www.w3.org/2000/svg" fill="none" 
+               viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  
      <div class="thread-attach">
 
                 <div class="options-container" id="options-container">
