@@ -4,10 +4,10 @@
 
 @section('content')
 
-<link rel="stylesheet" href="{{ asset('css/reply-style.css') }}?v={{ time() }}">
+<link rel="stylesheet" href="https://www.genxd.xyz/css/reply-style.css">
 
-<link rel="stylesheet" href="{{ asset('css/upload-card.css') }}">
-<link rel="stylesheet" href="{{ asset('css/reply-attachment-list.css') }}?v={{ time() }}">
+<link rel="stylesheet" href="https://www.genxd.xyz/css/upload-card.css">
+<link rel="stylesheet" href="https://www.genxd.xyz/css/reply-attachment-list.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
 
       
@@ -1014,11 +1014,11 @@ initThreadSharing();
 </script>
 
 </script>
-  <script src="{{ asset('js/Thread_Attachment.js') }}?v={{ time() }}"></script>
+  <script src="https://www.genxd.xyz/js/Thread_Attachment.js"></script>
 
 
-<script src="{{ asset('js/forum.js') }}"></script>
-<script src="{{ asset('js/MediaSlider.js') }}"></script>
+<script src="https://www.genxd.xyz/js/forum.js"></script>
+<script src="https://www.genxd.xyz/js/MediaSlider.js"></script>
 
 @endpush
 

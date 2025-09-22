@@ -6,10 +6,13 @@
 
 <link rel="stylesheet" href="https://www.genxd.xyz/css/reply-style.css">
 
+<link rel="stylesheet" href="{{ asset('css/codes-card.css') }}">
 <link rel="stylesheet" href="https://www.genxd.xyz/css/upload-card.css">
 <link rel="stylesheet" href="https://www.genxd.xyz/css/reply-attachment-list.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
-
+    <link id="hljs-dark-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <link id="hljs-light-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" disabled>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
       
  <div class="container">
         <header>
@@ -103,6 +106,74 @@
                         {{$authorPost->content}}
                    
                     </p>
+                             @foreach($PostCodes[$authorPost->id] ?? [] as $authorcode)            
+    <div class="rce-container-a8b3">
+  
+        <!-- Code Container Component -->
+        <div id="code-container" class="rce-wrapper-9d4e">
+            <!-- Header -->
+            <div class="rce-header-b5a7">
+                <div class="rce-dots-3e6f">
+                    <div class="rce-dot-1a9b rce-dot-red-5g4h"></div>
+                    <div class="rce-dot-1a9b rce-dot-yellow-8j6k"></div>
+                    <div class="rce-dot-1a9b rce-dot-green-2l3m"></div>
+                </div>
+                <p id="language-name" style="margin:0;" class="rce-lang-display-e7f0">Program</p>
+                <div class="rce-actions-c1d8">
+                    <button id="theme-toggle-button" class="rce-button-base-g6h5 rce-btn-outline-i7j4">
+                        <!-- Icon will be injected by JS -->
+                    </button>
+                    <button id="edit-button" title="Edit Code" class="rce-button-base-g6h5 rce-btn-outline-i7j4">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button id="copy-button" class="rce-button-base-g6h5 rce-btn-outline-i7j4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /></svg>
+                        <span id="copy-text">Copy</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Code Area -->
+            <div class="rce-code-block-area-4b9c">
+                <pre><code id="code-block" contenteditable="false" spellcheck="false">
+{{$authorcode}}
+                </code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Context Menu -->
+    <div id="context-menu" class="rce-context-popup-q2r9">
+        <div class="rce-context-actions-u4v7">
+            <button id="menu-copy" class="rce-button-base-g6h5 rce-btn-outline-i7j4" title="Copy"><svg class="rce-context-icon-w5x6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button>
+            <button id="menu-cut" class="rce-button-base-g6h5 rce-btn-outline-i7j4" title="Cut"><svg class="rce-context-icon-w5x6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.74 9l.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path></svg></button>
+            <button id="menu-paste" class="rce-button-base-g6h5 rce-btn-outline-i7j4" title="Paste"><svg class="rce-context-icon-w5x6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg></button>
+        </div>
+        <hr>
+        <button id="menu-replace-all" class="rce-button-base-g6h5 rce-btn-dark-m9n2">Replace All...</button>
+        <button id="menu-search" class="rce-button-base-g6h5 rce-btn-dark-m9n2">Search</button>
+    </div>
+
+    <!-- Replace All Modal -->
+    <div class="rce-modal-overlay-y6z5" id="replace-modal">
+      <div class="rce-modal-content-a7b4">
+          <div class="rce-modal-header-c8d3">
+            <h2 class="rce-modal-title-e9f2">Replace All</h2>
+            <button type="button" class="rce-close-button-g1h0" data-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="rce-modal-body-i2j9">
+            <p>Replace all instances of:</p>
+            <p id="text-to-replace" class="rce-replace-target-k3l8"></p>
+            <label for="replacement-text" class="rce-input-label-m4n7">With:</label>
+            <input type="text" id="replacement-text" class="rce-text-input-o5p6" placeholder="Enter replacement text...">
+          </div>
+          <div class="rce-modal-footer-q6r5">
+            <button type="button" class="rce-button-base-g6h5 rce-btn-secondary-o1p0" data-dismiss="modal">Cancel</button>
+            <button type="button" class="rce-button-base-g6h5 rce-btn-primary-k8l3" id="confirm-replace">Replace All</button>
+          </div>
+      </div>
+    </div>
+    @endforeach
                     @php
      $authorattachment=$authorPost->attachments;    
      @endphp
@@ -1016,7 +1087,7 @@ initThreadSharing();
 </script>
   <script src="https://www.genxd.xyz/js/Thread_Attachment.js"></script>
 
-
+<script src="{{ asset('js/codes-card.js') }}"></script>
 <script src="https://www.genxd.xyz/js/forum.js"></script>
 <script src="https://www.genxd.xyz/js/MediaSlider.js"></script>
 
