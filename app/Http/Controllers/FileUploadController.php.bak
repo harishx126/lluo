@@ -136,7 +136,7 @@ public function deleteFile($file_type, $threadId=null, $userId, $index = null)
     $files = Cache::get($key, []);
 
     // ✅ If no index provided → delete all
-    if ($index === null || $index === 'null') {
+    if ($index === null ) {
  
         foreach ($files as $fileInfo) {
             $fileName = $fileInfo['name'];

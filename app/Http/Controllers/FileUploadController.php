@@ -12,15 +12,44 @@ use Exception;
 
 class FileUploadController extends Controller
 {
-    public function getFiles($threadId, $userId, $file_type)
+   public function getFiles($threadId, $userId, $file_type)
 {
+
     if (!$userId) {
         return response()->json(['error' => 'Unauthorized'], 401);
     }
 
+if ($file_type == 3) {
+    $key = "{$file_type}|{$threadId}|{$userId}";
+    $value = Cache::get($key, []);
+
+    // If it's serialized string, unserialize it
+    $files = is_string($value) ? unserialize($value) : $value;
+
+    if (!empty($files) && !empty($files[0]['name'])) {
+        $path = "{$userId}/{$threadId}/{$file_type}/code.txt";
+        $code = $this->get_codes($path);
+        return response()->json(['code' => $code]);
+    }
+
+    return response()->json(['code' => null]);
+}
+
+
     $key = "{$file_type}|{$threadId}|{$userId}";
     $files = Cache::get($key, []);
     return response()->json($files);
+}
+
+private function get_codes($path)
+{
+    $filePath = storage_path("app/public/cache/{$path}");
+
+    if (!\Illuminate\Support\Facades\File::exists($filePath)) {
+        return $filePath; // return null if file not found
+    }
+
+    return \Illuminate\Support\Facades\File::get($filePath);
 }
 
 public function store(Request $request)

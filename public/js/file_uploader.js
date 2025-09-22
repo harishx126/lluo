@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {const dragArea = document.q
     const attachmentCard = document.getElementById('attachmentCard');
     const mediaCard = document.getElementById('mediaCard');
     const removecardmedia = document.getElementById('remove-card-media-btn-xyz');
+    const cardxsvgdelete=document.getElementById('cardx-svg-delete');
     const removecardfiles = document.getElementById('remove-card-file-btn-xyz');
       const postModalOverlay = document.getElementById('post-modal-overlay');
             removeButtons.forEach(button => {
@@ -209,6 +210,12 @@ filesLenfunc();
 
 // Function to render files from variable
 function renderFiles(files, threadId, userId, file_type) {
+  if (file_type == 3) {
+  toggleCardx(true);
+  
+    return; // exit function early
+  }
+  
     fileListSection.innerHTML = ""; // Clear existing list
 
     files.forEach((file, index) => {
@@ -270,14 +277,16 @@ function renderFiles(files, threadId, userId, file_type) {
 
 // Combined loader function (uses both above)
 async function loadFiles(threadId, userId, file_type) {
+  const files = await fetchFiles(threadId, userId, file_type);
 
-    const files = await fetchFiles(threadId, userId, file_type);
-    
+  if (files.code || files.length > 0) {
+    // Run only if files exist and not empty
     renderFiles(files, threadId, userId, file_type);
-    
-    
+  }
 }
 
+
+loadFiles(threadId, userId, 3);
 
 function deleteFile(threadId=null, userId, index=null, file_type) {
     let url = `/cache/files/${file_type}/${threadId}/${userId}`;
@@ -292,7 +301,9 @@ function deleteFile(threadId=null, userId, index=null, file_type) {
             'Accept': 'application/json'
         }
     })
+    
     .then(res => res.json())
+    
     .then(data => {
         console.log(data.message);
         loadFiles(threadId, userId, file_type);
@@ -433,7 +444,13 @@ xhr.setRequestHeader('X-CSRF-TOKEN', csrfToken);
 
     // Card clicks (open attachments UI)
 
-
+    cardxsvgdelete.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleCardx(false);
+        
+        deleteFile(threadId, userId, null, 3);
+    });
+    
     // Remove buttons
     removecardmedia.addEventListener('click', (e) => {
         e.stopPropagation();
