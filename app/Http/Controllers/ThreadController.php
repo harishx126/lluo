@@ -421,10 +421,10 @@ private function storePostFiles($userId, $threadId, $postId)
     // File types: 1 = media, 2 = attachments
     $mediaKey = "1|{$threadId}|{$userId}";
     $docsKey  = "2|{$threadId}|{$userId}";
-
+    $codeKey="3|{$threadId}|{$userId}";
     $mediaFiles = Cache::get($mediaKey, []);
     $docFiles   = Cache::get($docsKey, []);
-
+    $codeFiles = Cache::get($codeKey, []);
     // Insert medias
     if (!empty($mediaFiles)) {
         $mediaIndex = 1;
@@ -485,6 +485,32 @@ foreach ($mediaFiles as $file) {
 
         Post::where('id', $postId)->update(['attachments_count' => count($docFiles)]);
         Cache::forget($docsKey);
+    }
+        // Insert attachments
+    if (!empty($codeFiles)) {
+    $codeIndex = 1;
+        foreach ($codeFiles as $file) {
+    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+    $newFileName = Str::random(40) . '.' . $extension; // New actual filename
+    $newPath = "uploads/posts/{$postId}/codes/{$newFileName}";
+            // Move from cache to uploads
+            \Storage::disk('public')->move(
+                "cache/{$userId}/{$threadId}/3/{$file['name']}",
+                $newPath
+            );
+            CodeBase::create([
+                'post_id'   => $postId,
+                'user_id'   => $userId,
+                'file_name' => $file['name'],
+                'size'      => $file['size'],
+                'file_path'      => $newPath,
+                'language'     => $extension
+            ]);
+             $codeIndex++;
+        }
+
+        Post::where('id', $postId)->update(['codes_count' => count($codeFiles)]);
+        Cache::forget($codeKey);
     }
 }
 

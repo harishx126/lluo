@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use App\Models\Attachment;
 use App\Models\Media;
 use App\Models\Category;
+use App\Models\CodeBase;
 
 class ThreadController extends Controller
 {
@@ -229,19 +230,20 @@ public function destroyPost(Post $post)
 
 public function showReply(Thread $thread, $slug = null)
 {
-    // Eager load posts with their media
-    $thread->load('posts.media','posts.attachments');
+    // Eager load posts with their media + attachments + codes
+    $thread->load('posts.media','posts.attachments','posts.CodeBase');
+
     if ($slug !== $thread->slug) {
         return redirect()->route('forum.reply', [
             'thread' => $thread->id,
             'slug'   => $thread->slug
         ]);
     }
-    $authorPost = $thread->posts->where('reply_id', null)->first();
 
+    $authorPost = $thread->posts->where('reply_id', null)->first();
     $replies = $thread->posts->whereNotNull('reply_id')->sortBy('created_at');
 
-    // Map each post id (author + replies) to its media collection
+    // Media
     $PostMedia = $thread->posts->mapWithKeys(function ($post) {
         $media = $post->media->map(function ($media) {
             return [
@@ -250,23 +252,29 @@ public function showReply(Thread $thread, $slug = null)
                 'title' => $media->file_name ?? 'Untitled',
             ];
         });
-
         return [$post->id => $media];
     });
-$PostAttachments = $thread->posts->mapWithKeys(function ($post) {
-    $attachments = $post->attachments->map(function ($attachment) {
-        return [
-            'type'  => $attachment->file_type ?? 'file',
-            'src'   => asset('storage/' . $attachment->file_path), // fixed field name
-            'title' => $attachment->file_name ?? 'Untitled',
-            'size'=> $attachment->size?? 'undefined'
-        ];
+
+    // Attachments
+    $PostAttachments = $thread->posts->mapWithKeys(function ($post) {
+        $attachments = $post->attachments->map(function ($attachment) {
+            return [
+                'type'  => $attachment->file_type ?? 'file',
+                'src'   => asset('storage/' . $attachment->file_path),
+                'title' => $attachment->file_name ?? 'Untitled',
+                'size'  => $attachment->size ?? 'undefined'
+            ];
+        });
+        return [$post->id => $attachments];
     });
 
-    return [$post->id => $attachments];
-});
-
-
+    // Codes
+    $PostCodes = $thread->posts->mapWithKeys(function ($post) {
+        $codes = $post->CodeBase->map(function ($code) {
+            return $this->get_codes($code->file_path);
+        });
+        return [$post->id => $codes];
+    });
 
     $allPostsEA = $thread->posts
         ->whereNotNull('reply_id')
@@ -278,8 +286,20 @@ $PostAttachments = $thread->posts->mapWithKeys(function ($post) {
         'replies',
         'allPostsEA',
         'PostMedia',
-        'PostAttachments'
+        'PostAttachments',
+        'PostCodes' // 👈 don't forget this
     ));
+}
+
+private function get_codes($path)
+{
+    $filePath = storage_path("app/public/{$path}");
+
+    if (!\Illuminate\Support\Facades\File::exists($filePath)) {
+        return null; // return null if file not found
+    }
+
+    return \Illuminate\Support\Facades\File::get($filePath);
 }
 
 
