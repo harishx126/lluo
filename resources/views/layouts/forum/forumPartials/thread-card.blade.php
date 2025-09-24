@@ -71,7 +71,7 @@
     playsinline
 
     >
-      <source src="{{ asset('storage/' . $firstmedia->path) }}" type="video/mp4" />
+      <source src="https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{{ $firstmedia->path }}"  type="video/mp4" />
     </video>
     <div class="video-mute" data-audio="video-{{ $firstmedia->id }}">
     <i id="muteicon" data-feather="volume-x" class="align-middle"></i>
@@ -89,7 +89,7 @@
     <!-- Image -->
            <section class="media-post">
 <div class="post-media" onclick="openFullscreen('https://upload.wikimedia.org/wikipedia/commons/5/56/Tiger.50.jpg', 'image')">
-          <img src="{{ asset('storage/' . $firstmedia->path) }}" alt="hrect Image">
+          <img src="https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{{ $firstmedia->path }}"  alt="hrect Image">
    </div>
 </section>
     @endif

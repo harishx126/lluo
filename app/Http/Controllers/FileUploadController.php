@@ -70,14 +70,16 @@ public function store(Request $request)
         ]);
         $storageFolder = 'cache-media';
         $cachePrefix = 'media';
+        $filesystem='s3';
           } 
           else if ($fileType === 3) {
         $request->validate([
-         'file' => 'required|file|max:3720' // (3GB)
+         'file' => 'required|file|max:3720' 
 
         ]);
         $storageFolder = 'cache-docs';
         $cachePrefix = 'docs';
+        $filesystem='s3';
         }
         else {
         $request->validate([
@@ -86,6 +88,7 @@ public function store(Request $request)
         ]);
         $storageFolder = 'cache-docs';
         $cachePrefix = 'docs';
+        $filesystem='public';
         }
  
 
@@ -108,25 +111,24 @@ public function store(Request $request)
         $key = "{$fileType}|{$threadId}|{$userId}";
 
         // Use Laravel atomic lock to prevent race condition
-        Cache::lock("upload_lock_{$key}", 5)->block(3, function () use ($key, $originalName, $sizeFormatted, $file, $cachePath) {
+Cache::lock("upload_lock_{$key}", 5)->block(3, function () use ($key, $originalName, $sizeFormatted, $file, $cachePath, $filesystem) {
+    // Get existing files array from cache
+    $files = Cache::get($key, []);
+    
+    // Append new file
+    $files[] = [
+        'name' => $originalName,
+        'size' => $sizeFormatted,
+        'mime_type' => $file->getClientMimeType(),
+    ];
 
-            // Get existing files array from cache
-            $files = Cache::get($key, []);
-            
-            // Append new file
-            $files[] = [
-                'name' => $originalName,
-                'size' => $sizeFormatted
-            ];
+    // Store physical file
+    $path = $file->storeAs($cachePath, $originalName, $filesystem);
 
-            // Store physical file
-             // "photo.jpg"
-$path = $file->storeAs($cachePath, $originalName, 'public');
+    // Save updated list back to cache
+    Cache::put($key, $files, now()->addMinutes(30));
+});
 
-
-            // Save updated list back to cache
-            Cache::put($key, $files, now()->addMinutes(30));
-        });
 
         return back()->with('success', 'File uploaded!');
     }
@@ -162,7 +164,7 @@ private function formatBytes($bytes, $precision = 2)
 
 
 
-public function deleteFile($file_type, $threadId=null, $userId, $index = null)
+public function deleteFile($file_type, $threadId = null, $userId = null, $index = null)
 {
     $userId = auth()->id();
 
@@ -174,12 +176,13 @@ public function deleteFile($file_type, $threadId=null, $userId, $index = null)
     $files = Cache::get($key, []);
 
     // ✅ If no index provided → delete all
-    if ($index === null ) {
- 
+    if ($index === null) {
         foreach ($files as $fileInfo) {
             $fileName = $fileInfo['name'];
             $cachePath = "cache/{$userId}/{$threadId}/{$file_type}/{$fileName}";
-            \Storage::disk('public')->delete($cachePath);
+            
+            // 🔥 Use S3 instead of public
+            \Storage::disk('s3')->delete($cachePath);
         }
         Cache::forget($key);
 
@@ -197,7 +200,9 @@ public function deleteFile($file_type, $threadId=null, $userId, $index = null)
     $fileInfo = $files[$index];
     $fileName = $fileInfo['name'];
     $cachePath = "cache/{$userId}/{$threadId}/{$file_type}/{$fileName}";
-    \Storage::disk('public')->delete($cachePath);
+    
+    // 🔥 Use S3 instead of public
+    \Storage::disk('s3')->delete($cachePath);
 
     unset($files[$index]);
     $files = array_values($files);
@@ -208,6 +213,7 @@ public function deleteFile($file_type, $threadId=null, $userId, $index = null)
         'message' => 'File deleted successfully'
     ]);
 }
+
 
 
 
