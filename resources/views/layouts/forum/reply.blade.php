@@ -4,15 +4,16 @@
 
 @section('content')
 
-<link rel="stylesheet" href="https://www.genxd.xyz/css/reply-style.css">
+<link rel="stylesheet" href="{{ asset('css/reply-style.css') }}?v={{ time() }}">
 
+<link rel="stylesheet" href="{{ asset('css/upload-card.css') }}">
 <link rel="stylesheet" href="{{ asset('css/codes-card.css') }}">
-<link rel="stylesheet" href="https://www.genxd.xyz/css/upload-card.css">
-<link rel="stylesheet" href="https://www.genxd.xyz/css/reply-attachment-list.css">
+<link rel="stylesheet" href="{{ asset('css/reply-attachment-list.css') }}?v={{ time() }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.7.6/lottie.min.js"></script>
     <link id="hljs-dark-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
     <link id="hljs-light-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" disabled>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    
       
  <div class="container">
         <header>
@@ -76,7 +77,7 @@
     playsinline
 
     >
-      <source src="{{ asset('storage/' . $firstmedia->path) }}" type="video/mp4" />
+      <source src="https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{{ $firstmedia->path }}" type="video/mp4" />
     </video>
     <div class="video-mute" data-audio="video-{{ $firstmedia->id }}">
     <i id="muteicon" data-feather="volume-x" class="align-middle"></i>
@@ -94,7 +95,7 @@
     <!-- Image -->
            <section class="media-post">
 <div class="post-media" onclick="openFullscreen('https://upload.wikimedia.org/wikipedia/commons/5/56/Tiger.50.jpg', 'image')">
-          <img src="{{ asset('storage/' . $firstmedia->path) }}" alt="hrect Image">
+          <img src="https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{{ $firstmedia->path }}" alt="hrect Image">
    </div>
 </section>
     @endif
@@ -106,7 +107,7 @@
                         {{$authorPost->content}}
                    
                     </p>
-                             @foreach($PostCodes[$authorPost->id] ?? [] as $authorcode)            
+         @foreach($PostCodes[$authorPost->id] ?? [] as $authorcode)            
     <div class="rce-container-a8b3">
   
         <!-- Code Container Component -->
@@ -291,7 +292,7 @@
     playsinline
 
     >
-      <source src="{{ asset('storage/' . $replymedia->first()->path) }}" type="video/mp4" />
+      <source  src="https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{{$replymedia->first()->path }}"  type="video/mp4" />
     </video>
     <div class="video-mute" data-audio="video-{{ $replymedia->first()->id }}">
     <i id="muteicon" data-feather="volume-x" class="align-middle"></i>
@@ -303,14 +304,14 @@
 
     
     
-    </div>
+    
     </div>
 </section>    
     @elseif(Str::startsWith($replymedia->first()->mime_type, 'image/'))
     <!-- Image -->
            <section class="media-post">
 <div class="post-media" onclick="openFullscreen('https://upload.wikimedia.org/wikipedia/commons/5/56/Tiger.50.jpg', 'image')">
-          <img src="{{ asset('storage/' . $replymedia->first()->path) }}" alt="hrect Image">
+          <img  src="https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{{$replymedia->first()->path}}" alt="hrect Image">
    </div>
 </section>
     @endif
@@ -1006,6 +1007,115 @@ if (loadRepliesButton) {
 </script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+
+            const observerw = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        const video = entry.target;
+
+        if (entry.intersectionRatio > 0.75) {
+            // Play this video and unmute
+            video.play().catch(() => {
+                video.muted = false;
+                video.play();
+            });
+            video.muted = false; // enable audio
+
+            // Mute all other videos
+            document.querySelectorAll('video').forEach(v => {
+                if (v !== video) {
+                    v.muted = true;
+                }
+            });
+        } else {
+            // Pause when less than 75% visible
+            video.pause();
+        }
+    });
+}, { threshold: Array.from({ length: 101 }, (_, i) => i / 100) });
+
+/**
+ * Attach observer to all videos inside a given container (like a new card).
+ */
+function observeVideos(container = document) {
+    container.querySelectorAll('video').forEach(v => observerw.observe(v));
+}
+
+// Run once for initial page load
+observeVideos(document);
+
+// ========== Video Play/Pause Overlay ==========
+function initVideoPlayPause(container = document) {
+
+    container.querySelectorAll("video").forEach(video => {
+        const overlay = video.closest(".post-media")?.querySelector(".video-playpause");
+        if (!overlay) return;
+
+        // Prevent duplicate bindings
+        if (video.dataset.initPlayPause) return;
+        video.dataset.initPlayPause = "true";
+
+        // Initial state
+        if (video.paused) overlay.classList.add("visible");
+
+        function togglePlayPause() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        }
+
+        // Click on video
+        video.addEventListener("click", togglePlayPause);
+
+        // Click on overlay SVG
+        overlay.addEventListener("click", togglePlayPause);
+
+        // Show/hide overlay automatically
+        video.addEventListener("pause", () => overlay.classList.add("visible"));
+        video.addEventListener("play", () => overlay.classList.remove("visible"));
+    });
+}
+
+// ========== Mute Buttons ==========
+function initVideoMuteButtons(container = document) {
+
+    container.querySelectorAll(".video-mute").forEach(button => {
+        const videoId = button.dataset.audio;
+        const video = container.querySelector(`#${videoId}`) || document.getElementById(videoId);
+        if (!video) return;
+
+        // Prevent duplicate bindings
+        if (button.dataset.initMute) return;
+        button.dataset.initMute = "true";
+
+        // Initial icon
+        updateButtonIcon(video, button);
+
+        // Update on volume change
+        video.addEventListener("volumechange", () => {
+            updateButtonIcon(video, button);
+        });
+
+        // Toggle mute on click
+        button.addEventListener("click", () => {
+            video.muted = !video.muted;
+            updateButtonIcon(video, button);
+        });
+    });
+}
+   function updateButtonIcon(video, button) {
+        const svg = button.querySelector("svg");
+        if (!svg) return;
+        const iconName = video.muted ? "volume-x" : "volume-2";
+        svg.outerHTML = feather.icons[iconName].toSvg({ class: "feather align-middle" });
+    }
+// ========== Init on DOM Ready ==========
+window.addEventListener("DOMContentLoaded", () => {
+    feather.replace();
+    initVideoPlayPause();
+    initVideoMuteButtons();
+});
     document.querySelectorAll(".delete-post").forEach(button => {
         button.addEventListener("click", function (e) {
             e.preventDefault();
@@ -1085,11 +1195,11 @@ initThreadSharing();
 </script>
 
 </script>
-  <script src="https://www.genxd.xyz/js/Thread_Attachment.js"></script>
+  <script src="{{ asset('js/Thread_Attachment.js') }}?v={{ time() }}"></script>
 
 <script src="{{ asset('js/codes-card.js') }}"></script>
-<script src="https://www.genxd.xyz/js/forum.js"></script>
-<script src="https://www.genxd.xyz/js/MediaSlider.js"></script>
+<script src="{{ asset('js/forum.js') }}"></script>
+<script src="{{ asset('js/MediaSlider.js') }}"></script>
 
 @endpush
 
