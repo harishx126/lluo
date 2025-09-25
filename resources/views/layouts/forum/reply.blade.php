@@ -1,8 +1,33 @@
 @extends('layouts.forum.app')
 
 @section('title', 'Reply to:' . $thread->title)
+@section('description', Str::limit(strip_tags($authorPost->content), 150))
+
+
+@section('og_image')
+{{ 
+    (
+        $authorPost->media->first() 
+        ? 'https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/' . $authorPost->media->first()->path 
+        : asset('img/default-preview.png')
+    ) 
+}}
+@endsection
+
+
+@section('twitter_image')
+{{ 
+    (
+        $authorPost->media->first() 
+        ? 'https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/' . $authorPost->media->first()->path 
+        : asset('img/default-preview.png')
+    ) 
+}}
+@endsection
 
 @section('content')
+
+
 
 <link rel="stylesheet" href="{{ asset('css/reply-style.css') }}?v={{ time() }}">
 

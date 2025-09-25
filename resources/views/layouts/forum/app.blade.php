@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geek Forum - @yield('title', 'Home')</title>
-    
+        <meta name="description" content="@yield('description', 'Join Geek Forum - Discuss coding, bug fixes, and tech topics')">
+            <meta name="robots" content="index, follow">
+            <meta name="keywords" content="@yield('keywords', 'forum, coding, bug fixes, laravel, php, javascript')">
+                
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +17,20 @@
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="canonical" href="{{ url()->current() }}">
     
+    
+    <meta property="og:title" content="@yield('title', 'Geek Forum')">
+<meta property="og:description" content="@yield('description', 'Join Geek Forum - Discuss coding, bug fixes, and tech topics')">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url()->current() }}">
+<meta property="og:image" content="@yield('og_image', asset('img/default-preview.png'))">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@yield('title', 'Geek Forum')">
+<meta name="twitter:description" content="@yield('description', 'Join Geek Forum - Discuss coding, bug fixes, and tech topics')">
+<meta name="twitter:image" content="@yield('twitter_image', asset('img/default-preview.png'))">
+
     <!-- Your main CSS -->
     <link rel="stylesheet" href="{{ asset('css/forum.css') }}">
  <link href="{{ asset('css/app.css') }}" rel="stylesheet">
@@ -30,7 +46,7 @@
 
   
 <script src="//unpkg.com/alpinejs" defer></script>
-
+@stack('meta')
     @stack('head')
     <style>
     
