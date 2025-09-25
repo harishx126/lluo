@@ -16,11 +16,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
     <!-- Your main CSS -->
-    <link rel="stylesheet" href="https://www.genxd.xyz/css/forum.css">
-
- <link rel="stylesheet" href="https://www.genxd.xyz/css/app.css">
-
-   <link rel="stylesheet" href="https://www.genxd.xyz/css/authCard.css">
+    <link rel="stylesheet" href="{{ asset('css/forum.css') }}">
+ <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+   <link rel="stylesheet" href="{{ asset('css/authCard.css') }}">
   
   <!-- Vide.js -->
   <link href="https://vjs.zencdn.net/8.9.0/video-js.css" rel="stylesheet" />
@@ -369,7 +367,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
 }
 
 .logo {
@@ -547,6 +545,10 @@ display: flex;
     font-weight: 500;
     margin-bottom: 0rem;
 }
+.category-btn.error {
+    border: 2px solid red;
+}
+
 
 .post-category-header {
     display: flex;
@@ -1116,6 +1118,10 @@ overflow: hidden;
 }
 
 .submit-btn {
+    display: flex;
+    align-items: center;   /* vertically center both spinner and text */
+    justify-content: center; /* optional: center content horizontally */
+    gap: 0.5rem;           /* space between spinner and text */
     width: 100%;
     padding: 12px;
     border: none;
@@ -1127,8 +1133,9 @@ overflow: hidden;
     cursor: pointer;
     transition: background-color 0.2s;
 }
+
 .submit-btn:hover {
-    background-color: #0056b3;
+    background-color: #9938fa;
 
 
 }
@@ -1907,7 +1914,9 @@ transform: scale(1.5); /* 1.5x bigger */
         .sort-by-option:hover {
             background-color: var(--hover-color);
         }
-                    .cardx-container {
+        
+                /*==============code-container==========*/
+            .cardx-container {
       
       display: none; /* hide initially */
     }
@@ -1975,6 +1984,105 @@ margin-right:6px;
       flex-grow: 1;
       margin: 0 0rem;
     }
+    /*========================breadcrumb nav path====================*/
+    .bx12q-container {
+      background: #fff;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      padding: 0.75rem 0rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .bx12q-back {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .bx12q-back:hover {
+      background-color: #f1f5f9;
+    }
+
+    .bx12q-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin: 0;
+      padding-left:10px;
+      list-style: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .bx12q-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .bx12q-item a {
+      color: #6b7280;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: color 0.2s ease;
+    }
+    .bx12q-item a:hover {
+      color: #1f2937;
+    }
+
+    .bx12q-active {
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .bx12q-separator {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      color: #9ca3af;
+      margin-bottom:2px;
+    }
+
+    .bx12q-item svg {
+      width: 1rem;
+      height: 1rem;
+      color: #9ca3af;
+      transition: color 0.2s ease;
+    }
+    .bx12q-item a:hover svg {
+      color: #4b5563;
+    }
+
+    .bx12q-home-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      margin-bottom:3px;
+    }
+
+    .bx12q-back-icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      color: #6b7280;
+    }
+    
+
     </style>
 </head>
 <body>
@@ -2009,8 +2117,8 @@ if (threadContainerprofile) {
   threadContainerprofile.addEventListener('click', (e) => {
     let btn = e.target;
     // if clicked inside the SVG/text, climb to the button
-    if (!btn.classList.contains('author-answer-card')) {
-      btn = btn.closest('.author-answer-card');
+    if (!btn.classList.contains('answer-author')) {
+      btn = btn.closest('.answer-author');
     }
 
     if (btn) {
@@ -2023,12 +2131,12 @@ if (threadContainerprofile) {
 }
 
 </script>
-    <script src="https://www.genxd.xyz/js/forum.js"></script>
-      <script src="https://www.genxd.xyz/js/Delete_listener.js"></script>
-   <script src="https://www.genxd.xyz/js/file_uploader.js"></script>
+    <script src="{{ asset('js/forum.js') }}"></script>
+      <script src="{{ asset('js/Delete_listener.js') }}"></script>
+   <script src="{{ asset('js/file_uploader.js') }}?v={{ filemtime(public_path('js/file_uploader.js')) }}"></script>
 
-      <script src="https://www.genxd.xyz/js/app.js"></script>
-         <script src="https://www.genxd.xyz/js/AuthCard.js"></script>
+      <script src="{{ asset('js/app.js') }}"></script>
+         <script src="{{ asset('js/AuthCard.js') }}"></script>
 
     @stack('scripts')
 </body>

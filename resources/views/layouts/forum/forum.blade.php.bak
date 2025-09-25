@@ -332,6 +332,8 @@
                           </a>
                         <a class="option-icon" data-tooltip="Audio"><i id="themeIcon" data-feather="music" class="align-middle"></i>  <span class="item-indicator">1</span>
                         </a>
+                       <a class="option-icon" href="/forum/codebase" data-tooltip="code"><i id="themeIcon" data-feather="code" class="align-middle"></i>  
+                        </a>
                     </div>
                 </div>
   

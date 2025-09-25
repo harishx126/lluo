@@ -149,7 +149,8 @@ if ($categoryId) {
             $media = $firstPost->media->map(function ($media) {
                 return [
                     'type'  => str_starts_with($media->mime_type, 'video/') ? 'video' : 'image',
-                    'src'   => asset('storage/' . $media->path),
+                    'src' => "https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{$media->path}",
+
                     'title' => $media->file_name ?? 'Untitled',
                 ];
             });
@@ -201,17 +202,33 @@ private static function applyTimeFilter($query, $timeFilter)
 
 public function destroyThread(Thread $thread)
 {
-    // ✅ Ensure only owner can delete
     if ($thread->user_id !== auth()->id()) {
         abort(403, 'Unauthorized action.');
     }
 
-    // ✅ Cascade takes care of posts, votes, medias
+    $s3 = Storage::disk('s3');
+    $prefix = "uploads/posts/{$thread->posts->first()->id}/"; // ✅ thread-specific root
+
+    // Get all files inside the thread's folder
+    $files = $s3->allFiles($prefix);
+
+    if (!empty($files)) {
+        $s3->delete($files); // ✅ delete all files
+    }
+
+    // Optionally: clean up "directories" (not required in S3, but keeps things neat)
+    $directories = $s3->allDirectories($prefix);
+    foreach ($directories as $dir) {
+        $s3->deleteDirectory($dir);
+    }
+
+    // Finally delete the thread record (cascade handles relations)
     $thread->delete();
 
     return response()->json(['success' => true]);
-
 }
+
+
 
 public function destroyPost(Post $post)
 {
@@ -248,7 +265,7 @@ public function showReply(Thread $thread, $slug = null)
         $media = $post->media->map(function ($media) {
             return [
                 'type'  => str_starts_with($media->mime_type, 'video/') ? 'video' : 'image',
-                'src'   => asset('storage/' . $media->path),
+                 'src' => "https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{$media->path}",
                 'title' => $media->file_name ?? 'Untitled',
             ];
         });
@@ -293,15 +310,14 @@ public function showReply(Thread $thread, $slug = null)
 
 private function get_codes($path)
 {
-    $filePath = storage_path("app/public/{$path}");
-
-    if (!\Illuminate\Support\Facades\File::exists($filePath)) {
-        return null; // return null if file not found
+    // Check if file exists in S3
+    if (!\Storage::disk('s3')->exists($path)) {
+        return null;
     }
 
-    return \Illuminate\Support\Facades\File::get($filePath);
+    // Get file contents
+    return \Storage::disk('s3')->get($path);
 }
-
 
 public function loadReplies(Request $request, Post $post)
 {
@@ -323,7 +339,7 @@ $totalReplies = Post::where('parent_post_id', $post->id)->count();
         $media = $post->media->map(function ($media) {
             return [
                 'type'  => str_starts_with($media->mime_type, 'video/') ? 'video' : 'image',
-                'src'   => asset('storage/' . $media->path),
+                 'src' => "https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{$media->path}",
                 'title' => $media->file_name ?? 'Untitled',
             ];
         });
@@ -359,7 +375,7 @@ $repliesWithVoteStatus = $replies->map(function ($reply) use ($userId) {
         'media_files' => $reply->media->map(function ($media) {
             return [
                 'type'  => str_starts_with($media->mime_type, 'video/') ? 'video' : 'image',
-                'src'   => asset('storage/' . $media->path),
+                 'src' => "https://muwfdqjiwkcxbyprkqel.supabase.co/storage/v1/object/public/Genxd-medias/{$media->path}",
                 'title' => $media->file_name ?? 'Untitled',
             ];
         }),
@@ -421,44 +437,46 @@ private function storePostFiles($userId, $threadId, $postId)
     // File types: 1 = media, 2 = attachments
     $mediaKey = "1|{$threadId}|{$userId}";
     $docsKey  = "2|{$threadId}|{$userId}";
-
+    $codeKey="3|{$threadId}|{$userId}";
     $mediaFiles = Cache::get($mediaKey, []);
     $docFiles   = Cache::get($docsKey, []);
-
+    $codeFiles = Cache::get($codeKey, []);
     // Insert medias
-    if (!empty($mediaFiles)) {
-        $mediaIndex = 1;
-foreach ($mediaFiles as $file) {
-    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
-    $newFileName = Str::random(30) . '.' . $extension; // New actual filename
-    $newPath = "uploads/posts/{$postId}/medias/{$newFileName}";
+if (!empty($mediaFiles)) {
+    foreach ($mediaFiles as $file) {
+        $extension   = pathinfo($file['name'], PATHINFO_EXTENSION);
+        $newFileName = Str::random(30) . '.' . $extension;
+        $newPath     = "uploads/posts/{$postId}/medias/{$newFileName}";
 
-    $cachePath = "cache/{$userId}/{$threadId}/1/{$file['name']}";
+        $cachePath = "cache/{$userId}/{$threadId}/1/{$file['name']}";
 
-    // Get mime type before moving
-    $fullCachePath = storage_path("app/public/{$cachePath}");
-    $mimeType  = File::exists($fullCachePath) ? File::mimeType($fullCachePath) : null;
+        // Get file contents from cache
+        if (!\Storage::disk('s3')->exists($cachePath)) {
+            continue; // skip if not found
+        }
 
-    // Move and rename
-    \Storage::disk('public')->move($cachePath, $newPath);
+        $contents = \Storage::disk('s3')->get($cachePath);
 
-    // Save in DB with the new name
-    Media::create([
-        'post_id'    => $postId,
-        'file_name'  => $file['name'], // New name
-        'format'     => $extension,
-        'mime_type'  => $mimeType,
-        'size'       => $file['size'],
-        'path'       => $newPath
-    ]);
+        // Put into new path
+        \Storage::disk('s3')->put($newPath, $contents);
 
-    $mediaIndex++;
+        // Delete old cache
+        \Storage::disk('s3')->delete($cachePath);
+
+        Media::create([
+            'post_id'   => $postId,
+            'file_name' => $file['name'],
+            'format'    => $extension,
+            'mime_type' => $file['mime_type'] ?? null,
+            'size'      => $file['size'],
+            'path'      => $newPath
+        ]);
+    }
+
+    Post::where('id', $postId)->update(['medias_count' => count($mediaFiles)]);
+    Cache::forget($mediaKey);
 }
 
-
-        Post::where('id', $postId)->update(['medias_count' => count($mediaFiles)]);
-        Cache::forget($mediaKey);
-    }
 
     // Insert attachments
     if (!empty($docFiles)) {
@@ -485,6 +503,42 @@ foreach ($mediaFiles as $file) {
 
         Post::where('id', $postId)->update(['attachments_count' => count($docFiles)]);
         Cache::forget($docsKey);
+    }
+        // Insert attachments
+    if (!empty($codeFiles)) {
+    $codeIndex = 1;
+        foreach ($codeFiles as $file) {
+    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+    $newFileName = Str::random(40) . '.' . $extension; // New actual filename
+    $newPath = "uploads/posts/{$postId}/codes/{$newFileName}";
+           $cachePath = "cache/{$userId}/{$threadId}/3/{$file['name']}";
+
+        // Get file contents from cache
+        if (!\Storage::disk('s3')->exists($cachePath)) {
+            continue; // skip if not found
+        }
+
+        $contents = \Storage::disk('s3')->get($cachePath);
+
+        // Put into new path
+        \Storage::disk('s3')->put($newPath, $contents);
+
+        // Delete old cache
+        \Storage::disk('s3')->delete($cachePath);
+   
+            CodeBase::create([
+                'post_id'   => $postId,
+                'user_id'   => $userId,
+                'file_name' => $file['name'],
+                'size'      => $file['size'],
+                'file_path'      => $newPath,
+                'language'     => $extension
+            ]);
+             $codeIndex++;
+        }
+
+        Post::where('id', $postId)->update(['codes_count' => count($codeFiles)]);
+        Cache::forget($codeKey);
     }
 }
 

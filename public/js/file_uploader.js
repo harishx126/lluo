@@ -89,10 +89,21 @@ function setupFileLoader(id, type) {
     el.addEventListener('click', () => {
         fileType = type; // ✅ always update
         loadFiles(threadId, userId, fileType);
-        postModalOverlay?.classList.remove('active');
-
-        document.getElementById('attachment').style.display = 'flex';
         
+
+        // Show the modal / attachment UI
+        postModalOverlay?.classList.remove('active');
+        document.getElementById('attachment').style.display = 'flex';
+
+        // --- Update file size limit text ---
+        const fileSizeTextEl = document.querySelector('.file-size-limit');
+        if (fileSizeTextEl) {
+            if (fileType === 1) {
+                fileSizeTextEl.textContent = '30 MB max file size';
+            } else if (fileType === 2) {
+                fileSizeTextEl.textContent = '3 GB max file size';
+            }
+        }
     });
 }
 
@@ -103,6 +114,7 @@ function setupFileLoader(id, type) {
     { id: 'attachfiles', type: 2 },
     { id: 'attachmedias', type: 1 }
 ].forEach(({ id, type }) => setupFileLoader(id, type));
+
 
 
         document.getElementById('Close-Attachment-Div').addEventListener('click', function() {

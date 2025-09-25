@@ -17,7 +17,7 @@
                                        <li>
                         <div  id="ShareT" class="share-btn" data-share-id="{{ $thread->id }}"role="menuitem">
                                <i data-feather="share-2" class="align-middle"></i>
-                            <span>{{ $thread->id }}</span>
+                            <span>Share</span>
                         </div>
                     </li>
                     @if ($thread->user_id === auth()->id())

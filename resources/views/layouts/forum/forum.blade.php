@@ -19,7 +19,37 @@
     </div>
     <div class="container">
         <header>
-            <div class="logo">Geek Forum</div>
+
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="breadcrumb">
+      <ol class="bx12q-nav">
+        <!-- Home Link -->
+        <li class="bx12q-item">
+          <a href="/">
+            <svg class="bx12q-home-icon" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M9.293 2.293a1 1 0 011.414 0l7 7A1 1 0 0117 11h-1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3a1 1 0 00-1-1H9a1 1 0 00-1 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-6H3a1 1 0 01-.707-1.707l7-7z" clip-rule="evenodd"/>
+            </svg>
+            <span>Home</span>
+          </a>
+        </li>
+
+        <!-- Separator -->
+        <li class="bx12q-separator">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/>
+          </svg>
+        </li>
+
+        <!-- Job Link -->
+    <li class="bx12q-item bx12q-active" aria-current="page">Forum</li>
+
+        <!-- Separator -->
+
+      </ol>
+    </nav>
+ 
+
  
         </header>
 
@@ -251,7 +281,7 @@
   @csrf
   <div class="form-group">
                     <button id="category-btn" class="category-btn" type="button">
-                    <h5>Category</h5>
+                  <i id="themeIcon" data-feather="sliders" class="align-middle"></i>  <h5>Category</h5>
                 </button>
     <label for="post-title">Title</label>
     <input type="text" class="form-group-title" id="post-title" name="title" placeholder="Enter a descriptive title" required>
@@ -281,7 +311,8 @@
 </div>
   </div>
     <textarea id="post-content" class="form-group-content" name="content" rows="6" placeholder="What's on your mind?" required></textarea>
-   <!-- Card Component Container (hidden initially) -->
+ 
+  <!-- Card Component Container (hidden initially) -->
   <div class="cardx-container w-100"  id="cardx">
     <div class="cardx" >
       <div class="cardx-header">
@@ -312,27 +343,26 @@
     </div>
   </div>
   
-
      <div class="thread-attach">
 
                 <div class="options-container" id="options-container">
                     <button class="toggle-btn" id="toggle-btn" type="button" aria-label="Toggle options">
                         <span class="icon-line vertical"></span>
                         <span class="icon-line horizontal"></span>
-                             <span class="main-indicator"></span>
+                             
                     </button>
                     
                     <div class="options-drawer">
                         <a class="option-icon" id="attachmedias" type="button" onclick=" document.getElementById('attachment').style.display = 'flex';" data-tooltip="Image"><i  data-feather="image" class="align-middle"></i>
-                          <span class="item-indicator">1</span>
+                        
                           </a>
   
                         <a class="option-icon" id="attachfiles" onclick=" document.getElementById('attachment').style.display = 'flex';" data-tooltip="Attachment"><i  data-feather="paperclip" class="align-middle"></i>
-                          <span class="item-indicator">1</span>
+                        
                           </a>
-                        <a class="option-icon" data-tooltip="Audio"><i id="themeIcon" data-feather="music" class="align-middle"></i>  <span class="item-indicator">1</span>
+                        <a class="option-icon" data-tooltip="Audio"><i id="themeIcon" data-feather="music" class="align-middle"></i>  
                         </a>
-                       <a class="option-icon" href="/forum/codebase" data-tooltip="code"><i id="themeIcon" data-feather="code" class="align-middle"></i>  
+                  <a class="option-icon" href="/forum/codebase" data-tooltip="code"><i id="themeIcon" data-feather="code" class="align-middle"></i>  
                         </a>
                     </div>
                 </div>
@@ -344,7 +374,7 @@
  
 <input type="hidden" name="category" id="post-category">
 
-  <button type="submit" class="submit-btn">Post</button>
+  <button type="submit"  class="submit-btn"><x-loading id="post-spinner" size="sm-md" color="purple" />Post</button>
 </form>
 
 
@@ -360,9 +390,7 @@
         localStorage.setItem('last_url', window.location.href);
     });
 </script>
-</script>
       <script src="{{ asset('js/codebase.js') }}"></script>
-<script>
 <script>
     // Pass threads data from Laravel to JS
     const threads = @json($threads);
@@ -378,6 +406,10 @@ const uploadUrl = "{{ route('file.upload') }}";
 <script>
     window.slidesData = @json($slidesData);
 </script>
+<script>
+
+</script>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -726,7 +758,7 @@ async function loadMore(url, replace = false) {
         spinnerObserver.disconnect();
       } else if (!ThreadEnd) {
         loadMoreBtn.dataset.nextPage = nextUrl;
-        alert(nextUrl);
+        
       }
     } catch (e) {
         console.error('loadMore failed', e);
@@ -907,54 +939,20 @@ window.addEventListener('DOMContentLoaded', moveActiveLine);
         // Use a Set to store unique selected icons
         const selectedIcons = new Set();
 
+
         // Drawer open/close logic
 toggleButton.addEventListener('click', () => {
     optionsContainer.classList.toggle('active');
 
-    // Hide main indicator when options are open
-    if (optionsContainer.classList.contains('active')) {
-        mainIndicator.classList.remove('visible');
-    } else {
-        // Restore indicator if selections exist
-        updateMainIndicator();
-    }
+
 });
 
 
         // --- NEW: Indicator Logic ---
 
-        function updateMainIndicator() {
-            const count = selectedIcons.size;
-            mainIndicator.textContent = count;
 
-            if (count > 0) {
-                mainIndicator.classList.add('visible');
-            } else {
-                mainIndicator.classList.remove('visible');
-            }
-        }
 
-        optionIcons.forEach(icon => {
-            icon.addEventListener('click', () => {
-                const itemIndicator = icon.querySelector('.item-indicator');
 
-                // Toggle selection state
-                if (selectedIcons.has(icon)) {
-                    // Item is already selected, so deselect it
-                    selectedIcons.delete(icon);
-                    icon.classList.remove('selected');
-                    itemIndicator.classList.remove('visible');
-                } else {
-                    // Item is not selected, so select it
-                    selectedIcons.add(icon);
-                    icon.classList.add('selected');
-                    itemIndicator.classList.add('visible');
-                }
-
-                // Update the main counter after every click
-               // updateMainIndicator();
-            });
-        });
     // On load: set .active if user already liked/disliked
 window.refreshLikeDislikeStates = function(container = document) {
     container.querySelectorAll('.like-btn').forEach(btn => {
@@ -1046,7 +1044,7 @@ window.refreshLikeDislikeStates();
             }
 
             const data = await res.json();
-            console.log('Vote success:', data);
+            
 
             // Update counts in UI
             card.querySelector('.like-count').textContent = data.likes;
@@ -1080,6 +1078,7 @@ window.refreshLikeDislikeStates();
     const categoryList = document.getElementById('category-list');
     const searchInput = document.getElementById('search-input');
 const catFilter=document.getElementById('category-filter');
+const categoryBtn = document.getElementById('category-btn');
     // [
     //   ["🖥️ Technology", ["Web Development", ...]],
     //   ["🎨 Design & Creativity", ["Graphic Design", ...]],
@@ -1123,7 +1122,7 @@ const closeModal = () => {
 
 
 const handleCategorySelect = async (e) => {
-alert("handle");
+
     if (!e.target.classList.contains('category-item-btn')) return;
 
          selectedCategory = e.target.textContent;
@@ -1138,21 +1137,23 @@ alert("handle");
                 temp = Number(temp + 1 + len_idof);
             } else {
                 calculatedCategoryId = Number(idof + temp);
-                console.log((i + 1) + ". " + calculatedCategoryId);
+                
                 break;
             }
         }
-        alert(activeTrigger.id);
+        
     if (activeTrigger?.id === "category-btn") {
         // Button A → update form
-
+    if (categoryBtn.classList.contains('error')) {
+        categoryBtn.classList.remove('error');
+    }
         document.getElementById('post-category').value = calculatedCategoryId;
         activeTrigger.querySelector('h5').textContent = selectedCategory;
     } else if (activeTrigger?.id === "category-filter") {
     
             
 const url = updateUrl("category", calculatedCategoryId);
-alert(url);
+
         // reset state
         seen.clear();
         nextUrl = null;
@@ -1174,7 +1175,7 @@ alert(url);
         history.pushState(null, "", url);
         // Button B → do filtering or something else
         activeTrigger.querySelector('h5').textContent = selectedCategory;
-        console.log("Filtering feed by:", selectedCategory);
+        
     }
 
     closeModal();
@@ -1255,8 +1256,15 @@ catFilter.addEventListener('click', () => openModal(catFilter));
 
     // Handle form submit with fetch
     newPostForm.addEventListener('submit', async (e) => {
-        e.preventDefault(); // Stop default form POST
+if (selectedCategory == '') {
 
+    e.preventDefault();
+    categoryBtn.classList.add('error'); // add error class
+    categoryError.style.display = 'block';
+    return;
+}
+        e.preventDefault(); // Stop default form POST
+document.getElementById('post-spinner').classList.remove('hidden');
         const title = document.getElementById('post-title').value;
         const content = document.getElementById('post-content').value;
         const category = document.getElementById('post-category').value;
@@ -1277,9 +1285,9 @@ catFilter.addEventListener('click', () => openModal(catFilter));
                 console.error('Error:', errorData);
                 return;
             }
-
+document.getElementById('post-spinner').classList.add('hidden');
             const data = await response.json();
-            console.log('Post saved:', data);
+            
 
             // Optionally add new post to DOM
             const newPost = document.createElement('article');
@@ -1315,7 +1323,9 @@ catFilter.addEventListener('click', () => openModal(catFilter));
             // Reset and close
             newPostForm.reset();
             postModalOverlay.classList.remove('active');
-
+  setInterval(() => {
+      location.reload();
+  }, 500); // 5000ms = 5s
         } catch (error) {
             console.error('Request error:', error);
         }
@@ -1370,7 +1380,7 @@ sortOptions.forEach(option => {
         // Close the menu
         closeMenu();
 
-        console.log(`Sorting by: ${selectedValue}`);
+        
     });
 });
 

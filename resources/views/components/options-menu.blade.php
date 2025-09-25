@@ -6,13 +6,14 @@
        <span class="menu-button">     <i class="fas fa-ellipsis-h"></i></span>
                         <ul class="options-menu" id="options-menu" role="menu">
  
-                    <li class="separator"></li>
+              
                     <li>
                         <div href="#" role="menuitem">
                               <i id="FlagT" data-feather="flag" class="align-middle"></i>
                             <span>Flag</span>
                         </div>
                     </li>
+                          <li class="separator"></li>
                     @if($thread)
                                        <li>
                         <div  id="ShareT" class="share-btn" data-share-id="{{ $thread->id }}"role="menuitem">
