@@ -29,7 +29,7 @@ class LoginController extends Controller
         }
         
     if (! $user->hasVerifiedEmail()) {
-    $user->sendEmailVerificationNotification();
+  
         // Redirect unverified users to email verification page
         return response()->json([
             'message' => 'Email not verified',
