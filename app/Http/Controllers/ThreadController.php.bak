@@ -180,6 +180,13 @@ if ($categoryId) {
         'sort'       => $sort,
         'category'   => $categoryName,
         'time'       => $timeFilter,
+        'nextPage' => $threads->hasMorePages()
+    ? url()->current() . '?' . http_build_query(array_merge(
+        request()->except('page'),
+        ['page' => $threads->currentPage() + 1]
+      ))
+    : null,
+    
     ]);
 }
 
