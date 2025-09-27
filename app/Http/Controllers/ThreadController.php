@@ -167,7 +167,10 @@ if ($categoryId) {
                 'threads'    => $threads,
                 'slidesData' => $firstPostMedia,
             ])->render(),
-            'nextPage' => $threads->hasMorePages() ? $threads->nextPageUrl() : null,
+            'nextPage' => $threads->hasMorePages()
+    ? url()->current() . '?page=' . ($threads->currentPage() + 1)
+    : null,
+
         ]);
     }
 
