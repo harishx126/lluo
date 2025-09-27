@@ -162,26 +162,17 @@ if ($categoryId) {
     });
 
     if ($request->expectsJson()) {
-        
-        // 1. Use the Paginator's official method to generate the full next page URL.
-        $nextUrl = $threads->nextPageUrl();
-        
-        // 2. ONLY if a URL exists AND the request came over HTTPS (as reported by the proxy)
-        // do we force the protocol to HTTPS.
-        if ($nextUrl && $request->secure()) {
-            $nextUrl = str_replace('http://', 'https://', $nextUrl);
-        }
-        
         return response()->json([
             'html'     => view('layouts.forum.forumPartials.thread-cards', [
                 'threads'    => $threads,
                 'slidesData' => $firstPostMedia,
             ])->render(),
-            // 3. Pass the corrected URL to the frontend.
-            'nextPage' => $nextUrl, 
+            'nextPage' => $threads->hasMorePages()
+    ? url()->current() . '?page=' . ($threads->currentPage() + 1)
+    : null,
+
         ]);
     }
-
 
     return view('layouts.forum.forum', [
         'threads'    => $threads,
@@ -189,6 +180,13 @@ if ($categoryId) {
         'sort'       => $sort,
         'category'   => $categoryName,
         'time'       => $timeFilter,
+        'nextPage' => $threads->hasMorePages()
+    ? url()->current() . '?' . http_build_query(array_merge(
+        request()->except('page'),
+        ['page' => $threads->currentPage() + 1]
+      ))
+    : null,
+    
     ]);
 }
 
