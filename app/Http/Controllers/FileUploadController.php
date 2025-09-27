@@ -22,15 +22,15 @@ public function getFiles(Request $request)
     if (!$userId) {
         return response()->json(['error' => 'Unauthorized'], 401);
     }
-
+$threadSegment = $threadId !== null ? $threadId : 'null';
     if ($file_type == 3) {
-        $key = "{$file_type}|{$threadId}|{$userId}";
+        $key = "{$file_type}|{$threadSegment}|{$userId}";
         $value = Cache::get($key, []);
 
         $files = is_string($value) ? unserialize($value) : $value;
 
         if (!empty($files) && !empty($files[0]['name'])) {
-            $path = "{$userId}/{$threadId}/{$file_type}/code.txt";
+            $path = "{$userId}/{$threadSegment}/{$file_type}/code.txt";
             $code = $this->get_codes($path);
             return response()->json(['code' => $code]);
         }
@@ -40,7 +40,7 @@ public function getFiles(Request $request)
 
 
 
-    $key = "{$file_type}|{$threadId}|{$userId}";
+    $key = "{$file_type}|{$threadSegment}|{$userId}";
     $files = Cache::get($key, []);
     return response()->json($files);
 }

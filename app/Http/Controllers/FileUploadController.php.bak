@@ -13,28 +13,31 @@ use Illuminate\Support\Facades\Auth;
 
 class FileUploadController extends Controller
 {
-   public function getFiles($threadId, $userId, $file_type)
+public function getFiles(Request $request)
 {
+    $threadId  = $request->input('threadId');
+    $userId    = $request->input('userId');
+    $file_type = $request->input('file_type');
 
     if (!$userId) {
         return response()->json(['error' => 'Unauthorized'], 401);
     }
 
-if ($file_type == 3) {
-    $key = "{$file_type}|{$threadId}|{$userId}";
-    $value = Cache::get($key, []);
+    if ($file_type == 3) {
+        $key = "{$file_type}|{$threadId}|{$userId}";
+        $value = Cache::get($key, []);
 
-    // If it's serialized string, unserialize it
-    $files = is_string($value) ? unserialize($value) : $value;
+        $files = is_string($value) ? unserialize($value) : $value;
 
-    if (!empty($files) && !empty($files[0]['name'])) {
-        $path = "{$userId}/{$threadId}/{$file_type}/code.txt";
-        $code = $this->get_codes($path);
-        return response()->json(['code' => $code]);
+        if (!empty($files) && !empty($files[0]['name'])) {
+            $path = "{$userId}/{$threadId}/{$file_type}/code.txt";
+            $code = $this->get_codes($path);
+            return response()->json(['code' => $code]);
+        }
+
+        return response()->json(['code' => null]);
     }
 
-    return response()->json(['code' => null]);
-}
 
 
     $key = "{$file_type}|{$threadId}|{$userId}";
