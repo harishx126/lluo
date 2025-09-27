@@ -28,14 +28,7 @@ class LoginController extends Controller
             $redirectUrl = $request->input('last_url');
         }
         
-    if (! $user->hasVerifiedEmail()) {
-  
-        // Redirect unverified users to email verification page
-        return response()->json([
-            'message' => 'Email not verified',
-            'redirect' => route('verification.notice')
-        ], 200); // 200, not 403
-    }
+
 
             return response()->json([
                 'message' => 'Login successful',
