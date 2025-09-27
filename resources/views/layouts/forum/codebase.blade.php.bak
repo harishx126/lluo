@@ -365,7 +365,9 @@ async function loadCode(threadId, userId, file_type) {
             body: JSON.stringify({ threadId, userId, file_type })
         });
 
-          const data = await response.json();
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+        const data = await res.json(); // use 'res', not 'response'
         const editor = document.getElementById('code-editor');
 
         if (data.code) {
@@ -373,11 +375,13 @@ async function loadCode(threadId, userId, file_type) {
         } else {
             editor.innerText = "";
         }
-        updateLineNumbers(); // Update lines after loading code
+
+        updateLineNumbers(); // Update line numbers after loading code
     } catch (error) {
         console.error("Error loading code:", error);
     }
 }
+
 
 
 // Example usage:
