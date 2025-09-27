@@ -68,7 +68,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 })->name('dashboard');
 });
 
-Route::get('auth/google', [GoogleController::class, 'redirectToGoogle']);
+Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('google.login');
 Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallback']);
 
 
