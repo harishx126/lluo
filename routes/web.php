@@ -127,8 +127,9 @@ Route::post('/posts/{post}/vote', [PostVoteController::class, 'vote'])->middlewa
 Route::get('/thread/{thread}/{slug?}',[ThreadController::class, 'showReply'])->name('forum.reply');
 Route::post('/threads/{id}/reply', [ThreadController::class, 'storeReply']);
 Route::get('/load-replies/{post}', [ThreadController::class, 'loadReplies'])->name('replies.load');
-Route::get('/cache/files/{threadId}/{userId}/{file_type}', [FileUploadController::class, 'getFiles'])
+Route::post('/cache/files', [FileUploadController::class, 'getFiles'])
     ->middleware('auth');
+
 Route::delete('/cache/files/{file_type}/{threadId}/{userId}/{index?}', 
     [FileUploadController::class, 'deleteFile']
 )->middleware('auth');

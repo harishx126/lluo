@@ -178,12 +178,18 @@ function setupFileLoader(id, type) {
 
 async function fetchFiles(threadId, userId, file_type) {
     try {
-        const res = await fetch(`/cache/files/${threadId}/${userId}/${file_type}`);
-        const text = await res.text();
+        const res = await fetch(`/cache/files`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify({ threadId, userId, file_type })
+        });
 
-        console.log(text);
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
-        const files = JSON.parse(text);
+        const files = await res.json(); // directly parse JSON
         console.log("Document names:", files);
 
         return files;
@@ -192,6 +198,7 @@ async function fetchFiles(threadId, userId, file_type) {
         return [];
     }
 }
+
 async function filesLenfunc() {
     const types = [
         { type: 2, cardId: "attachmentCard", label: "Attachment" },
