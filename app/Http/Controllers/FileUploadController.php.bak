@@ -44,14 +44,13 @@ if ($file_type == 3) {
 
 private function get_codes($path)
 {
-    $filePath = storage_path("app/public/cache/{$path}");
-
-    if (!\Illuminate\Support\Facades\File::exists($filePath)) {
-        return $filePath; // return null if file not found
+    if (!\Storage::disk('s3')->exists("cache/{$path}")) {
+        return null; // or return error
     }
 
-    return \Illuminate\Support\Facades\File::get($filePath);
+    return \Storage::disk('s3')->get("cache/{$path}");
 }
+
 
 public function store(Request $request)
 {
@@ -130,7 +129,13 @@ Cache::lock("upload_lock_{$key}", 5)->block(3, function () use ($key, $originalN
 });
 
 
-        return back()->with('success', 'File uploaded!');
+        return response()->json([
+    'success' => true,
+    'message' => 'File uploaded!',
+    'file' => $originalName,
+    'size' => $sizeFormatted
+]);
+
     }
     catch (ValidationException $e) {
         return response()->json([
