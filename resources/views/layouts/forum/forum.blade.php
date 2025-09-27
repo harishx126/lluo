@@ -132,7 +132,7 @@
 
 @if ($threads->hasMorePages())
     <button id="load-more" data-next-page="{{ $threads->nextPageUrl() }}">
-        Load More
+        {{ $threads->nextPageUrl() }}
     </button>
     
 @endif
