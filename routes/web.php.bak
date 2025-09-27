@@ -15,6 +15,60 @@ use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 use App\Models\Thread;
 use App\Http\Controllers\Auth\GoogleController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+Route::get('/api/check-verification', function () {
+    return response()->json([
+        'verified' => auth()->check() && auth()->user()->hasVerifiedEmail(),
+    ]);
+})->name('api.check-verification');
+
+Route::get('/verification-success', function () {
+    return view('auth.verification-success');
+})->name('verification.success');
+
+Route::get('/login', function () {
+    return redirect('/sign-in');
+});
+
+
+Route::get('/email/verify', function () {
+    return view('auth.verify-email'); // create this blade below
+})->middleware('auth')->name('verification.notice');
+
+Route::get('/email/verify/{id}/{hash}', function ($id, $hash) {
+    $user = User::findOrFail($id);
+
+    // Validate the hash
+    if (!hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
+        abort(403, 'Invalid verification link.');
+    }
+
+    // Mark as verified if not already
+    if (!$user->hasVerifiedEmail()) {
+        $user->markEmailAsVerified();
+    }
+
+    // Redirect to your success page instead of /login
+    return redirect()->route('verification.success');
+})->name('verification.verify');
+Route::get('/email/verified-success', function () {
+    return view('auth.verification-success'); // create this Blade file
+})->name('verification.success');
+
+Route::post('/email/verification-notification', function (Request $request) {
+    $request->user()->sendEmailVerificationNotification();
+    return back()->with('status', 'verification-link-sent');
+})->middleware(['auth', 'throttle:6,1'])->name('verification.send');
+
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', function () {
+    return view('dashboard');
+})->name('dashboard');
+});
 
 Route::get('auth/google', [GoogleController::class, 'redirectToGoogle']);
 Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallback']);

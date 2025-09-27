@@ -25,9 +25,7 @@ Route::get('/api/check-verification', function () {
     ]);
 })->name('api.check-verification');
 
-Route::get('/verification-success', function () {
-    return view('auth.verification-success');
-})->name('verification.success');
+
 
 Route::get('/login', function () {
     return redirect('/sign-in');
