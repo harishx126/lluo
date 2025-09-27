@@ -22,9 +22,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // 1. Check if the environment is production
         if (config('app.env') === 'production') {
-            // Use the Request FACADE to call the static header() method
-            if (Request::header('X-Forwarded-Proto') === 'https') { 
+            
+            // 2. Use the global request() helper function to get the instance
+            // and check the 'X-Forwarded-Proto' header set by the proxy (like Railway).
+            if (request()->header('X-Forwarded-Proto') === 'https') {
+                
+                // 3. Force the URL generator to use HTTPS
                 URL::forceScheme('https');
             }
         }
