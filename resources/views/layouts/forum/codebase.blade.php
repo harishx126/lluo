@@ -353,10 +353,21 @@ if (response.status >= 200 && response.status < 300) {
     }
 }
 
-async function loadCode(threadId, userId, fileType) {
+
+async function loadCode(threadId, userId, file_type) {
     try {
-        const response = await fetch(`/cache/files/${threadId}/${userId}/${fileType}`);
-        const data = await response.json();
+        const res = await fetch(`/cache/files`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify({ threadId, userId, file_type })
+        });
+
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+        const data = await res.json(); // use 'res', not 'response'
         const editor = document.getElementById('code-editor');
 
         if (data.code) {
@@ -364,11 +375,14 @@ async function loadCode(threadId, userId, fileType) {
         } else {
             editor.innerText = "";
         }
-        updateLineNumbers(); // Update lines after loading code
+
+        updateLineNumbers(); // Update line numbers after loading code
     } catch (error) {
         console.error("Error loading code:", error);
     }
 }
+
+
 
 // Example usage:
 loadCode(null, userId, 3);
