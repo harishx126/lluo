@@ -6,9 +6,9 @@
   <title>@yield('title', 'Auth')</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="https://www.genxd.xyz/css/light-signup.css">
+  <link rel="stylesheet" href="{{ asset('css/light-signup.css') }}">
      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-     <link rel="stylesheet" href="https://www.genxd.xyz/css/stylesheet.css">
+     <link rel="stylesheet" href="{{ asset('css/stylesheet.css') }}">
          <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -223,43 +223,34 @@ document.addEventListener("DOMContentLoaded", function () {
   justify-content: space-between;
 }
 
-.dark-mode .socials button {
-  
-  flex: 1;
-  padding: 10px;
-  font-size: 14px;
-  background-color: #3c3654;
-  border: none;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
-}
 
-.dark-mode .google {
-  
+
+
+
+.dark-mode .socials {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  gap: 10px;
+              display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
 }
 
-.dark-mode .apple {
-  font-weight: bold;
-}
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+
+
+
+
+
+
 
   </style>
 </head>
 <body>
   @yield('content')
 
- <script src="https://www.genxd.xyz/js/app.js"></script>
-<script src="https://www.genxd.xyz/js/register.js"></script>
+  <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/register.js') }}"></script>
   <script>feather.replace();</script>
 	@stack('scripts')
 	<!-- Fade transition overlay -->

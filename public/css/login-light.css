@@ -237,6 +237,136 @@ color: #000;
         user-select: none;
     }
 
+.divider {
+  text-align: center;
+  font-size: 14px;
+  margin: 20px 0 10px;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  width: 30%;
+  background-color: #3c3654;
+  position: absolute;
+  top: 50%;
+}
+
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+              display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+}
+
+
+        ._c-f1x3d5 {
+            display: flex;
+        }
+
+        /* Simulates space-x-4 by adding margin to all but the first child */
+        ._c-f1x3d5 > * + * {
+            margin-left: 1rem; /* 16px */
+        }
+        
+        /* * This is the main button class that the JavaScript will use.
+         * It combines the original .social-button styles with converted Tailwind classes.
+        */
+        ._s-b8k1l4 {
+            /* Original .social-button styles */
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            -webkit-tap-highlight-color: transparent;
+
+            /* Converted from Tailwind */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem; /* 64px */
+            height: 3rem; /* 64px */
+            border-radius: 9999px; /* rounded-full */
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* shadow-sm */
+            cursor: pointer;
+        }
+        
+        /* Removes default button outline, focus state handled below */
+        ._s-b8k1l4:focus {
+             outline: 2px solid transparent;
+             outline-offset: 2px;
+        }
+
+        /* Google button specific styles */
+        ._g-m5n6p0 {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+        }
+
+        ._g-m5n6p0:hover {
+            background-color: #f8f9fa;
+        }
+
+        ._g-m5n6p0:focus-visible {
+            outline: 2px solid #4285F4;
+            outline-offset: 2px;
+        }
+
+        /* Twitter button specific styles */
+        ._t-q9r8s7 {
+            background-color: #000000;
+            border: none;
+        }
+
+        ._t-q9r8s7:hover {
+            background-color: #272727;
+        }
+
+        ._t-q9r8s7:focus-visible {
+            outline: 2px solid #555;
+            outline-offset: 2px;
+        }
+        
+        /* Icon container styles */
+        ._i-c4v3b2-g {
+            width: 2rem; /* 32px */
+            height: 2rem; /* 32px */
+        }
+
+        ._i-c1n2m3-t {
+            width: 1.75rem; /* 28px */
+            height: 1.75rem; /* 28px */
+        }
+
+
+        /* * Ripple animation styles from the original file.
+         * These remain unchanged functionally.
+        */
+        ._r-p9l0e1 {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.1);
+            transform: scale(0);
+            animation: ripple-effect-k4j5h6 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-effect-k4j5h6 {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
     @media screen and (max-width: 640px) {
         .checkbox-wrapper-4 .cbx {
             width: 100%;
