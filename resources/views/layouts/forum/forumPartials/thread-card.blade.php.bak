@@ -24,8 +24,8 @@
 @endphp
 <div class="thread-post-card">
 @if ($firstPost)
-  <div  data-username="{{ $firstPost->user->username_tag }}" class="author-answer-card">
-    <div class="answer-author">
+  <div   class="author-answer-card">
+    <div data-username="{{ $firstPost->user->username_tag }}" class="answer-author">
         <img 
     src="{{ $firstPost->user->profile_pic ?? 'https://i.pravatar.cc/30?u=' . $firstPost->user_id }}" 
     alt="User {{ $firstPost->user_id }}"

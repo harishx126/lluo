@@ -121,7 +121,7 @@ font-weight: 100;
   font-size: 14px;
   color: #FF0000;
   margin-left: 5px;
-  margin-top: -20px;
+  
   margin-bottom: 5px;
 }
 
@@ -129,7 +129,7 @@ font-weight: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 16px 0;
+  margin: 1px 0;
   margin-top: -11px;
   font-size: 14px;
   flex-wrap: wrap;
@@ -180,7 +180,7 @@ font-weight: 100;
 .dark-mode button[type="submit"] {
   width: 100%;
   background: #9c6bff;
-  margin-top:-20px;
+  margin-top:-5px;
   color: white;
   padding: 12px;
   border: none;

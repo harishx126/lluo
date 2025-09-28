@@ -117,6 +117,7 @@ color: #9486FF;
 }
 
 button[type="submit"] {
+  /* Existing styles */
   width: 100%;
   background: #9c6bff;
   margin-top:-20px;
@@ -127,7 +128,21 @@ button[type="submit"] {
   font-weight: bold;
   cursor: pointer;
   transition: background 0.3s;
+
+  /* 👇 New/Modified styles for alignment */
+  display: flex; /* Enables flex container */
+  justify-content: center; /* Centers the spinner and text horizontally */
+  align-items: center; /* Centers the spinner and text vertically */
+  position: relative; /* Crucial for positioning the spinner inside if it uses 'absolute' */
 }
+
+/* Optional: Add a little space between the spinner and the text */
+#login-spinner {
+  margin-right: 8px; 
+  /* Also, ensure your x-loading component itself does NOT have 
+     `position: absolute;` when using this Flexbox approach. */
+}
+
 
 button[type="submit"]:hover {
   background: #634999;

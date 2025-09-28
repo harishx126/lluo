@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const formData = { email, password, remember, last_url: lastUrl };
 
         try {
+        document.getElementById('login-spinner').classList.remove('hidden');
             const res = await fetch("/login", {
                 method: "POST",
                 credentials: "same-origin", // include cookies
@@ -34,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const data = await res.json();
 
             if (!res.ok) throw data;
-
+document.getElementById('login-spinner').classList.add('hidden');
             // Redirect if backend provides a redirect URL
             if (data.redirect) {
                 window.location.href = data.redirect;
@@ -43,6 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         } catch (err) {
+        document.getElementById('login-spinner').classList.add('hidden');
             if (err.errors) {
                 texterr.textContent = "Invalid Email-id or Password";
                 texterr.style.display = "block";

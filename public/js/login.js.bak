@@ -1,62 +1,55 @@
-document.addEventListener("DOMContentLoaded", async function () {
-  const form = document.getElementById("login-form");
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("login-form");
+    const texterr = form.querySelector(".error");
 
-  // Get CSRF token from backend
-  const res = await fetch("/csrf-token");
-  const data = await res.json();
-  const csrfToken = data.token;
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+        // Clear old errors
+        texterr.style.display = "none";
+        document.querySelectorAll("input").forEach(input => input.classList.remove("input-error"));
 
-    // Clear old errors
-    document.querySelectorAll(".error-message").forEach(el => el.style.display = "none");
-    document.querySelectorAll("input").forEach(input => input.classList.remove("input-error"));
-const texterr = this.querySelector(".error");
-    const email = form.email.value;
-    const password = form.password.value;
-const remember = form.remember.checked; // ✅ true/false
-const lastUrl = window.location.href; // 👈 current page before login
+        const email = form.email.value;
+        const password = form.password.value;
+        const remember = form.remember.checked;
+        const lastUrl = localStorage.getItem('last_url') || null;
 
-    const formData = { email, password, remember, last_url: lastUrl};
-texterr.style.display="none";
-    fetch("/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "X-CSRF-TOKEN": csrfToken
-      },
-      body: JSON.stringify(formData)
-    })
-    .then(res => {
-      if (!res.ok) return res.json().then(err => { throw err; });
-      return res.json();
-    })
-    .then(data => {
-      window.location.href = data.redirect;
-      
-      //alert("Login successful!");
-      texterr.style.display="none";
-      console.log(data);
-      // Redirect or handle session here
-    })
-    .catch(err => {
-      if (err.errors) {
-        if (err.errors.email) {
-        texterr.textContent = "Invalid Email-id or Password";
-        texterr.style.display="block";
-        //form.email.classList.add("input-error");
-          
+        // Get CSRF token from meta tag (or endpoint)
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        const formData = { email, password, remember, last_url: lastUrl };
+
+        try {
+            const res = await fetch("/login", {
+                method: "POST",
+                credentials: "same-origin", // include cookies
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": csrfToken
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) throw data;
+
+            // Redirect if backend provides a redirect URL
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                console.log("No redirect URL sent by backend", data);
+            }
+
+        } catch (err) {
+            if (err.errors) {
+                texterr.textContent = "Invalid Email-id or Password";
+                texterr.style.display = "block";
+            } else {
+                alert("Login failed. Please try again.");
+            }
+            console.error(err);
         }
-        if (err.errors.password) {
-        texterr.textContent = "Invalid Email-id or Password";
-   texterr.style.display="block";
-        }
-      } else {
-        alert("Login failed. Please try again.");
-      }
-      console.error(err);
     });
-  });
 });

@@ -44,7 +44,10 @@
 </div>
 
 <p class="error" style="display: none;"> error </p>
-      <button type="submit" id="submit" >Sign In</button>
+<button type="submit" id="submit">
+  <x-loading id="login-spinner" size="sm-md" color="purple" />
+  <span id="button-text">Sign In</span>
+</button>
 
       <p class="signup-link">
         Dont have an account? <a href="{{ route('sign-up') }}">Sign up</a>
