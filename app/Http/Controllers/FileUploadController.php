@@ -111,13 +111,19 @@ public function store(Request $request)
 
         // Cache key
         $key = "{$fileType}|{$threadId}|{$userId}";
+$files = Cache::get($key, []);
 
-        // Use Laravel atomic lock to prevent race condition
-Cache::lock("upload_lock_{$key}", 5)->block(3, function () use ($key, $originalName, $sizeFormatted, $file, $cachePath, $filesystem) {
-    // Get existing files array from cache
-    $files = Cache::get($key, []);
-    
-    // Append new file
+// Check file limit BEFORE lock
+if (count($files) >= 5) {
+    return response()->json([
+        'error' => 'File limit reached',
+        'message' => 'You can only upload up to 5 files for this file type per thread.'
+    ], 400);
+}
+
+// Use Laravel atomic lock
+Cache::lock("upload_lock_{$key}", 5)->block(3, function () use ($key, $originalName, $sizeFormatted, $file, $cachePath, $filesystem, &$files) {
+    // Append new file to the already fetched $files array
     $files[] = [
         'name' => $originalName,
         'size' => $sizeFormatted,
@@ -125,11 +131,12 @@ Cache::lock("upload_lock_{$key}", 5)->block(3, function () use ($key, $originalN
     ];
 
     // Store physical file
-    $path = $file->storeAs($cachePath, $originalName, $filesystem);
+    $file->storeAs($cachePath, $originalName, $filesystem);
 
     // Save updated list back to cache
     Cache::put($key, $files, now()->addMinutes(30));
 });
+
 
 
         return response()->json([

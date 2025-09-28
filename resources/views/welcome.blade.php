@@ -26,8 +26,7 @@
                             </span>
                         </h1>
                         <p class="hero-subtitle">
-                            Life moves forward through questions, mistakes, and the courage to seek help.
-GenxD is the place where doubts transform into discussions, and discussions into growth.Together, we shape a community that learns, shares, and lifts each other up.
+                            Life moves forward through questions, mistakes, and the courage to seek help.GenxD is the place where doubts transform into discussions, and discussions into growth.
                         </p>
 
                         <button class="hero-cta-signin">Get Started</button>
@@ -207,7 +206,7 @@ GenxD is the place where doubts transform into discussions, and discussions into
                         <span href="#" class="card scroll-animate fade" data-animate="fade-in">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-purple">
-   <i data-feather="globe" class="icon-mobile"></i>
+   <i data-feather="globe" class="card-icons"></i>
                                 </div>
                                 <h3 class="card-title">Community Driven</h3>
                             </div>
@@ -218,7 +217,7 @@ GenxD is the place where doubts transform into discussions, and discussions into
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-cyan">
-    <i data-feather="grid" class="icon-mobile"></i>
+    <i data-feather="grid" class="card-icons"></i>
                                 </div>
                                 <h3 class="card-title">Custom Tools</h3>
                             </div>
@@ -229,7 +228,7 @@ GenxD is the place where doubts transform into discussions, and discussions into
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-red">
-    <i data-feather="message-square" class="icon-mobile"></i>
+    <i data-feather="message-square" class="card-icons"></i>
                                 </div>
                                 <h3 class="card-title">Q&A Support</h3>
                             </div>
@@ -240,7 +239,7 @@ GenxD is the place where doubts transform into discussions, and discussions into
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-blue">
-      <i data-feather="slack" class="icon-mobile"></i>
+      <i data-feather="slack" class="card-icons"></i>
                                 </div>
                                 <h3 class="card-title">Open Collaboration</h3>
                             </div>
@@ -251,7 +250,7 @@ GenxD is the place where doubts transform into discussions, and discussions into
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-green">
-       <i data-feather="book-open" class="icon-mobile"></i>
+       <i data-feather="book-open" class="card-icons"></i>
                                 </div>
                                 <h3 class="card-title">Learning Resources</h3>
                             </div>
@@ -262,7 +261,7 @@ GenxD is the place where doubts transform into discussions, and discussions into
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-orange">
-   <i data-feather="target" class="icon-mobile"></i>
+   <i data-feather="target" class="card-icons"></i>
                                 </div>
                                 <h3 class="card-title">Future Ready</h3>
                             </div>
