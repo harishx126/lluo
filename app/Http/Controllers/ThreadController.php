@@ -64,11 +64,19 @@ public function index(Request $request)
     $categoryId = $request->query('category');      // optional category filter
     $timeFilter = $request->query('time');          // optional time filter
 
-    $threads = Thread::select('threads.*')
-        ->withCount('posts')
-        ->join('posts as p', 'p.thread_id', '=', 'threads.id')
-        ->whereRaw('p.id = (select id from posts where thread_id = threads.id order by created_at asc limit 1)')
-        ->with(['posts.media', 'category']);
+$threads = Thread::select('threads.*')
+    ->withCount('posts')
+    ->join('posts as p', 'p.thread_id', '=', 'threads.id')
+    ->whereRaw("p.id = (
+        SELECT id
+        FROM posts
+        WHERE thread_id = threads.id
+        AND reply_id IS NULL
+        ORDER BY created_at ASC
+        LIMIT 1
+    )")
+    ->with(['posts.media', 'category']);
+
 
     // ✅ Category filter
     if ($categoryId) {
