@@ -133,9 +133,7 @@
         $userVote = $firstPost->votes->firstWhere('user_id', auth()->id());
     }
 @endphp
-@php
-    $firstPost = $thread->posts->first();
-@endphp
+
 
 @if ($firstPost)
     @php

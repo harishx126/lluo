@@ -20,7 +20,8 @@
 
         <div class="container-lim">
    @php
-    $firstPost = $thread->posts->first();  // safer than $posts[0]
+    $firstPost = $thread->posts->firstWhere('reply_id', null);
+ // safer than $posts[0]
 @endphp
 <div class="thread-post-card">
 @if ($firstPost)
