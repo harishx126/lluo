@@ -115,7 +115,24 @@
 
         </div>
 
-  
+        @if ($thread->posts->count() > 1)
+            @php
+                $secondPost = $thread->posts[1];
+            @endphp
+            <div class="top-answer">
+                <h5>Top Answer</h5>
+                <div class="answer-author">
+                    <div>
+                        <strong>User {{ $secondPost->user->name }}</strong>
+                        <small>{{ $secondPost->created_at->diffForHumans() }}</small>
+                    </div>
+                </div>
+                <div class="top-lim">
+                    <p>{{ Str::limit($secondPost->content, 100) }}</p>
+                </div>
+                <button class="read-all-btn">View Thread</button>
+            </div>
+        @endif
    @endif
 @else
     <div class="text-p">
