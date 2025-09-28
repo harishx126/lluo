@@ -26,7 +26,8 @@
                             </span>
                         </h1>
                         <p class="hero-subtitle">
-                            From financial metrics to sales and marketing data, our dashboard provides you with a holistic view of your business operations.
+                            Life moves forward through questions, mistakes, and the courage to seek help.
+GenxD is the place where doubts transform into discussions, and discussions into growth.Together, we shape a community that learns, shares, and lifts each other up.
                         </p>
 
                         <button class="hero-cta-signin">Get Started</button>
@@ -198,7 +199,7 @@
             <div class="section-body">
                 <div class="section-header">
                     <span class="about-span">Features</span>
-                    <h2>These page offers a broad features for students and experiences</h2>
+                    <h2>Features offered by GenxD</h2>
                 </div>
 
                 <div class="category-container">
@@ -290,34 +291,7 @@
                             <span class="card-arrow">→</span>
                         </span>
 
-                        <span href="#" class="card scroll-animate fade">
-                            <div class="card-title-section">
-                                <div class="card-icon icon-bg-pink">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <circle cx="12" cy="12" r="3"></circle>
-                                    </svg>
-                                </div>
-
-                                <h3 class="card-title">Filming & Operating</h3>
-                            </div>
-                            <p class="card-description">Some description about business analytic and why it's important.</p>
-                            <span class="card-arrow">→</span>
-                        </span>
-
-                        <span href="#" class="card scroll-animate fade">
-                            <div class="card-title-section">
-                                <div class="card-icon icon-bg-lightblue">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4v18H4Z"></path>
-                                        <path d="M15 2v5l-3-3-3 3V2"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="card-title">Bookkeeping & Accountancy</h3>
-                            </div>
-                            <p class="card-description">Here has to be short description of this course.</p>
-                            <span class="card-arrow">→</span>
-                        </span>
+     
                     </div>
                 </div>
 

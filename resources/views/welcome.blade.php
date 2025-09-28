@@ -26,7 +26,8 @@
                             </span>
                         </h1>
                         <p class="hero-subtitle">
-                            From financial metrics to sales and marketing data, our dashboard provides you with a holistic view of your business operations.
+                            Life moves forward through questions, mistakes, and the courage to seek help.
+GenxD is the place where doubts transform into discussions, and discussions into growth.Together, we shape a community that learns, shares, and lifts each other up.
                         </p>
 
                         <button class="hero-cta-signin">Get Started</button>
@@ -201,17 +202,12 @@
                     <h2>Features offered by GenxD</h2>
                 </div>
 
-                <div class="category-container">
+                   <div class="category-container">
                     <div class="card-grid">
                         <span href="#" class="card scroll-animate fade" data-animate="fade-in">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-purple">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="3" y="3" width="7" height="7"></rect>
-                                        <rect x="14" y="3" width="7" height="7"></rect>
-                                        <rect x="14" y="14" width="7" height="7"></rect>
-                                        <rect x="3" y="14" width="7" height="7"></rect>
-                                    </svg>
+   <i data-feather="globe" class="icon-mobile"></i>
                                 </div>
                                 <h3 class="card-title">Community Driven</h3>
                             </div>
@@ -222,12 +218,7 @@
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-cyan">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                        <circle cx="9" cy="7" r="4"></circle>
-                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                    </svg>
+    <i data-feather="grid" class="icon-mobile"></i>
                                 </div>
                                 <h3 class="card-title">Custom Tools</h3>
                             </div>
@@ -238,10 +229,7 @@
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-red">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
-                                        <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
-                                    </svg>
+    <i data-feather="message-square" class="icon-mobile"></i>
                                 </div>
                                 <h3 class="card-title">Q&A Support</h3>
                             </div>
@@ -252,10 +240,7 @@
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-blue">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                                        <circle cx="12" cy="13" r="4"></circle>
-                                    </svg>
+      <i data-feather="slack" class="icon-mobile"></i>
                                 </div>
                                 <h3 class="card-title">Open Collaboration</h3>
                             </div>
@@ -266,10 +251,7 @@
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-green">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-                                    </svg>
+       <i data-feather="book-open" class="icon-mobile"></i>
                                 </div>
                                 <h3 class="card-title">Learning Resources</h3>
                             </div>
@@ -280,9 +262,7 @@
                         <span href="#" class="card scroll-animate fade">
                             <div class="card-title-section">
                                 <div class="card-icon icon-bg-orange">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                    </svg>
+   <i data-feather="target" class="icon-mobile"></i>
                                 </div>
                                 <h3 class="card-title">Future Ready</h3>
                             </div>
@@ -290,34 +270,7 @@
                             <span class="card-arrow">→</span>
                         </span>
 
-                        <span href="#" class="card scroll-animate fade">
-                            <div class="card-title-section">
-                                <div class="card-icon icon-bg-pink">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <circle cx="12" cy="12" r="3"></circle>
-                                    </svg>
-                                </div>
-
-                                <h3 class="card-title">Filming & Operating</h3>
-                            </div>
-                            <p class="card-description">Some description about business analytic and why it's important.</p>
-                            <span class="card-arrow">→</span>
-                        </span>
-
-                        <span href="#" class="card scroll-animate fade">
-                            <div class="card-title-section">
-                                <div class="card-icon icon-bg-lightblue">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4v18H4Z"></path>
-                                        <path d="M15 2v5l-3-3-3 3V2"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="card-title">Bookkeeping & Accountancy</h3>
-                            </div>
-                            <p class="card-description">Here has to be short description of this course.</p>
-                            <span class="card-arrow">→</span>
-                        </span>
+     
                     </div>
                 </div>
 
