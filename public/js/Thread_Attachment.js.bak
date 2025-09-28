@@ -21,6 +21,7 @@
 
             ];
             */
+            if(files.length){
             const downloadContainer = document.getElementById(`download-${threadId}-Container`);
             const fileListElement = document.getElementById(`file-${threadId}-List`);
             const fileCountElement = document.getElementById(`file-${threadId}-Count`);
@@ -78,7 +79,7 @@ alert(threadId);
                 headerElement.setAttribute('aria-expanded', !isExpanded);
             });
             
-            
+            }
             
         });
         });

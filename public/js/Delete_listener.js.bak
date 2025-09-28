@@ -2,6 +2,8 @@
 
 
   function setupDeleteButtons() {
+      const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+      
     document.querySelectorAll(".delete-button").forEach(button => {
 
         button.addEventListener("click", function (e) {
@@ -28,7 +30,7 @@
             fetch(url, {
                 method: "DELETE",
                 headers: {
-                    "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                    "X-CSRF-TOKEN": csrfToken,
                     "Accept": "application/json",
                 },
             })

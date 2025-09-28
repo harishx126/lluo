@@ -16,11 +16,11 @@
             let url;
 
             if (type === "thread") {
-                alert("working thread");
+                
                 elementToRemove = document.querySelector(`article[data-thread-id="${id}"]`);
                 url = `/threads/${id}`;
             } else if (type === "post") {
-            alert("working post");
+            
                 elementToRemove = this.closest(".each-reply-card");
                 url = `/posts/${id}`;
             }
@@ -44,7 +44,7 @@
                     setTimeout(() => elementToRemove.remove(), 300);
                 }
             })
-            .catch(err => console.error(err));
+            .catch(err => console.error("something went wrong"));
         });
     });
 }

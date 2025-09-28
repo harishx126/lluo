@@ -3,12 +3,37 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<title>@yield('title', 'Dashboard')</title>
+	<title>@yield('title', 'Welcome to GenxD - Share & Solve Together')</title>
 	    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+
+
+  <!-- Basic Meta -->
+  <meta charset="UTF-8">
+  <meta name="description" content="GenxD is a community-driven platform where you can post threads, share problems, and get solutions from people all around the world.">
+  <meta name="keywords" content="GenxD, forum, community, discussions, threads, solutions">
+  <meta name="author" content="Team GenxD">
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:title" content="GenxD - Share & Solve Together">
+  <meta property="og:description" content="Post your threads, get responses from people worldwide, and connect with others who’ve faced similar challenges.">
+  <meta property="og:image" content="{{ asset('img/default-preview.png') }}"> <!-- Replace with your image URL -->
+  <meta property="og:url" content="https://www.genxd.xyz/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GenxD - Share & Solve Together">
+  <meta name="twitter:description" content="A global forum to post threads, find solutions, and share experiences.">
+  <meta name="twitter:image" content="{{ asset('img/default-preview.png') }}"> <!-- Replace with same/other image -->
+
+
+
+
 	<link rel="shortcut icon" href="{{ asset('img/icons/icon-48x48.png') }}" />
 	<link href="{{ asset('css/app.css') }}" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -701,6 +726,7 @@
             margin: 0 auto;
             max-width: 700px;
             text-align: center;
+            margin-bottom:10px;
         }
 
         .about-span {

@@ -1,6 +1,6 @@
         document.addEventListener('DOMContentLoaded', function() {
            Object.entries(window.slidesDataAttachments).forEach(([threadId, files]) => {
-        console.log("Thread:", threadId, "Attachment:", files);
+        
             
             
 
@@ -26,7 +26,7 @@
             const fileListElement = document.getElementById(`file-${threadId}-List`);
             const fileCountElement = document.getElementById(`file-${threadId}-Count`);
             const headerElement = document.getElementById(`container-${threadId}-Header`);
-alert(threadId);
+
             // --- 1. Update the file count ---
             if (fileCountElement) {
                 fileCountElement.textContent = `Attachments • ${files.length} `;

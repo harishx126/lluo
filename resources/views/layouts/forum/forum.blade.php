@@ -131,9 +131,9 @@
 </div>
 
 @if ($threads->hasMorePages())
-    <button id="load-more" data-next-page="{{ $nextPage }}">
-        {{ $nextPage }}
-    </button>
+    <a id="load-more" style="color:#C084FC;" data-next-page="{{ $nextPage }}">
+        Loadmore
+    </a>
     
 @endif
 <div id="loading-spinner" class="position-relative d-none mt-3" style="height: 80px;">
