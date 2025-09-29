@@ -148,28 +148,7 @@ Route::post('/upload', [FileUploadController::class, 'store'])->name('file.uploa
      
 
 
-Route::get('/sitemap.xml', function () {
-    $sitemap = Sitemap::create();
 
-    // Add the main forum page
-    $sitemap->add(Url::create('/forum')->setLastModificationDate(now()));
-
-    // Add categories (optional)
-    // foreach(App\Models\Category::all() as $category) {
-    //     $sitemap->add(Url::create("/forum/category/{$category->id}")
-    //        ->setLastModificationDate($category->updated_at));
-    // }
-
-    // Add all threads dynamically
-    foreach (Thread::all() as $thread) {
-        $sitemap->add(
-            Url::create("/thread/{$thread->id}/{$thread->slug}")
-                ->setLastModificationDate($thread->updated_at)
-        );
-    }
-
-    return $sitemap->toResponse(request());
-});
 
 
 
