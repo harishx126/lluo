@@ -31,7 +31,7 @@ initBookmarkAnimations();
 
         const threadId = shareBtn.dataset.shareId;
         const threadURL = `${window.location.origin}/thread/${threadId}`; // adjust URL format
-alert(threadURL);
+
         // Modern way: use Web Share API if available
         if (navigator.share) {
             navigator.share({
@@ -41,7 +41,7 @@ alert(threadURL);
         } else {
             // Fallback: copy to clipboard
             navigator.clipboard.writeText(threadURL).then(() => {
-                alert("Thread link copied to clipboard!");
+                
             }).catch(err => console.error("Clipboard copy failed:", err));
         }
     });
